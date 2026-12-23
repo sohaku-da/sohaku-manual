@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>sohaku 教育マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9e9e7;--surface:#fff;--ink:#111;--muted:#5f5f5f;--line:#cfcfcc;--band:#111;--accent:#d2432a;--accent-soft:#fbe9e5;
+  --font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.busy button{opacity:.55;cursor:progress}
+.band{background:var(--band);color:#fff}
+.band .in{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.band h1{margin:0;font-size:20px;font-weight:900;letter-spacing:.08em}
+.band h1 b{color:var(--accent)}
+#who{font-size:14px;color:#cfcfcf}
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .in{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font-weight:700;white-space:nowrap}
+.tabs button[aria-current="true"]{border-bottom-color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+.wrap.single{grid-template-columns:minmax(0,1fr)}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav button{background:none;border:0;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;border-left:3px solid transparent}
+nav button:hover{background:#dededb}
+nav button[aria-current="true"]{background:var(--surface);border-left-color:var(--ink)}
+nav .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+nav .name{font-weight:700}
+nav .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--accent)}
+.bar .p{background:#8a8a8a}
+h2{font-size:28px;font-weight:900;margin:0 0 6px;letter-spacing:.06em;line-height:1.4}
+.lead{margin:0 0 20px;color:var(--muted);max-width:40em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0 0 22px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--line)}
+.legend .lg::before{background:var(--accent)}.legend .lp::before{background:#8a8a8a}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+ol.steps>li{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--surface);border:1px solid var(--line)}
+ol.steps>li.pass{border-color:var(--accent)}
+.num{background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18px;font-weight:900;font-size:11px;letter-spacing:.12em}
+.num b{font-size:26px;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums}
+li.pass .num{background:var(--accent)}
+.card{padding:16px 20px 18px;min-width:0}
+.card h3{margin:0 0 2px;font-size:18px;line-height:1.5}
+.goal{margin:0 0 10px;color:var(--muted);font-size:14px}
+.card ul{margin:0 0 12px;padding-left:1.2em}
+.crit{margin:0;padding:8px 12px;background:#f2f2f0;font-size:14px;border-left:3px solid var(--ink)}
+.crit b{margin-right:8px}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border:1px solid var(--ink);letter-spacing:.06em}
+.badge.g{background:var(--accent);border-color:var(--accent);color:#fff}
+.badge.w{border-color:#8a8a8a;color:#555}
+.by{font-size:13px;color:var(--muted)}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:8px 16px;font-weight:700}
+.btn.line{background:none;color:var(--ink)}
+.btn.red{background:var(--accent);border-color:var(--accent)}
+.btn.small{padding:4px 12px;font-size:14px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 20px;background:var(--surface);border:1px solid var(--line);padding:12px 16px}
+.field label{font-weight:700;font-size:14px}
+input[type=text],select{background:#fff;border:1px solid #9a9a9a;padding:7px 10px;min-width:0}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+thead th{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.06em}
+tbody th{text-align:left}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th button{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+td small,tbody th small{display:block;color:var(--muted);font-size:12px}
+td b{color:var(--accent)}
+.members{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.members li{background:var(--surface);border:1px solid var(--line);padding:12px 16px;display:grid;gap:8px}
+.members .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.members .link{display:flex;gap:8px}
+.members .link input{flex:1}
+h3.sec{font-size:15px;margin:28px 0 10px;letter-spacing:.04em}
+.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.empty{background:var(--surface);border:1px dashed #9a9a9a;padding:20px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (max-width:760px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 16px 70px}
+  nav{position:static;flex-direction:row;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
+  nav button{flex:0 0 auto;min-width:108px;border-left:0;border-bottom:3px solid transparent}
+  nav button[aria-current="true"]{border-bottom-color:var(--ink)}
+  h2{font-size:23px}
+  ol.steps>li{grid-template-columns:52px minmax(0,1fr)}
+  .num b{font-size:20px}
+  .card{padding:14px 14px 16px}
+}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in"><h1>sohaku <b>/</b> 教育マニュアル</h1><span id="who"></span></div></header>
+<div class="tabs" id="tabs" hidden></div>
+<div class="wrap" id="wrap"><nav id="nav" aria-label="項目"></nav><main id="main"></main></div>
+<div id="toast" role="status"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwvCoiYtRYDHJP0nJNrkaq3PNkV-q57QXLn0spiTMq-gn-XdRbiT5_z9acWpux0qAhj/exec";
+async function api(q){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q)});
+  const j=await r.json();
+  if(!j.ok)throw new Error("api");
+  return j.data;
+}
+const MANUAL = [
+ {id:"cut", name:"カット", lead:"ベーシック3型（ワンレングス・グラデーション・レイヤー）を軸に、道具の扱いからモデル実践まで進めます。", steps:[
+  {k:"01",t:"道具と基本姿勢", g:"シザーとコームを安定して扱い、正しい立ち位置で切れる。", i:["シザーの持ち方と開閉（静刃を動かさない）","コームの持ち替えとパネルの引き出し","立ち位置・目線・ひじの高さ","基本のブロッキングとスライスの取り方"], c:"ウィッグで均一な幅のスライスを取り、テンションを一定に保てる。"},
+  {k:"02",t:"ワンレングス", g:"水平ラインを正確に切り、重さのあるベースを作れる。", i:["ガイドの設定と頭の傾け方","ダウンステムでの引き出し","左右の長さ・ラインのチェック","ドライ後のライン修正"], c:"左右対称で、ラインに段や穴がない。"},
+  {k:"03",t:"グラデーション", g:"引き出す角度で段の幅をコントロールできる。", i:["リフティング角度と重さの位置の関係","ネープからトップへの積み上げ方","サイドとバックのつなぎ","ウエイトラインの確認"], c:"ねらった位置にウエイトがあり、つながりがなめらか。"},
+  {k:"04",t:"レイヤー", g:"オンベースで均一な段を入れ、軽さと動きを作れる。", i:["縦スライスとオンベースの引き出し","トップのガイドからの展開","オーバーダイレクションの使い分け","クロスチェック"], c:"どのパネルを引き出しても切り口がそろっている。"},
+  {k:"05",t:"顔まわり・前髪・量感調整", g:"似合わせの仕上げができる。", i:["前髪の幅・奥行き・厚みの決め方","顔まわりのレイヤーの入れ方","セニングの入れる位置と量","スライドカット・ポイントカットで質感を整える"], c:"骨格と毛量に合わせて、理由を説明しながら切れる。"},
+  {k:"06",t:"メンズ・ショート", g:"刈り上げとショートのフォルムを作れる。", i:["クリッパーとシザーオーバーコーム","もみあげ・えりあしの処理","骨格補正（ハチ・絶壁）","スタイリングまでの仕上げ"], c:"刈り上げのグラデーションにムラがなく、シルエットが整っている。"},
+  {k:"07",t:"ウィッグ実践", g:"ウィッグで、ひとつのスタイルを最初から最後まで通して仕上げられる。", i:["スタイル写真を見て、ベース・段・量感の設計を言葉にする","ベースカット〜ドライ〜仕上げカットを通しで行う","時間を計り、工程ごとのかかった時間を記録する","先輩のチェックを受け、直す点を次の1体に反映する"], c:"写真のスタイルを決めた時間内に再現でき、左右差や切り残しがない。"},
+  {k:"08",t:"モデル実践", g:"カウンセリングから仕上げまでを一人で、営業と同じ流れで行える。", i:["希望の聞き取りとスタイル提案","ベースカット〜ドライ〜仕上げカット","ホームケアとスタイリングの説明","先輩からのフィードバックを記録する"], c:"決めた時間内に仕上がり、モデルが再現方法を理解している。"}
+ ]},
+ {id:"color", name:"カラー", lead:"薬剤の理解から塗布の正確さ、ブリーチやデザインカラーまで段階的に身につけます。", steps:[
+  {k:"01",t:"薬剤知識と安全", g:"薬剤のしくみを理解し、安全に施術の準備ができる。", i:["レベルとトーン、アンダーカラーの考え方","アルカリカラー・酸性カラー・ブリーチの違い","オキシ濃度の使い分けと調合比率","パッチテスト、頭皮保護、肌についた薬剤の処理"], c:"希望色と現状から、使う薬剤と調合を理由つきで説明できる。"},
+  {k:"02",t:"リタッチ塗布", g:"新生部だけを正確に、すばやく塗れる。", i:["4ブロッキングとスライス幅","ハケの角度と塗布量","既染部へのはみ出しを防ぐ","フェイスラインとえりあしの塗り方"], c:"塗りもれ・はみ出しがなく、根元が均一に染まる。"},
+  {k:"03",t:"フルカラー（ワンメイク）", g:"根元・中間・毛先を塗り分けて均一に仕上げる。", i:["塗布順と時間差のつけ方","根元の体温による発色差への対応","毛先のダメージに合わせた薬剤調整","乳化とシャンプー"], c:"根元から毛先まで色ムラがない。"},
+  {k:"04",t:"グレイカラー", g:"白髪をしっかり染めながら、希望の明るさに仕上げる。", i:["白髪率の見極め","ファッションカラーとのミックス比率","染まりにくい部位（顔まわり・分け目）の塗布量","放置時間とチェック"], c:"白髪の浮きがなく、明るさが希望どおり。"},
+  {k:"05",t:"ブリーチ・ハイトーン", g:"ムラなく均一に抜き、ねらった色をのせられる。", i:["塗布順（中間→毛先→根元）と塗布量","既ブリーチ部とのつなぎ","ケアブリーチと頭皮・毛髪の状態確認","オンカラーの色選びと放置時間"], c:"抜けムラがなく、オンカラー後の色が均一。"},
+  {k:"06",t:"デザインカラー", g:"ホイルワークと手塗りでデザインを作れる。", i:["ウィービングとスライシング","ハイライト・ローライトの配置","手塗りハイライト（バレイヤージュ）","グラデーションカラー（オンブレ）のぼかし方"], c:"ホイルの折り目がそろい、根元ににじみがない。"},
+  {k:"07",t:"モデル実践", g:"カウンセリングから色の提案、仕上げまで一人で行える。", i:["履歴の聞き取りと毛髪診断","色の提案と次回以降のプラン説明","塗布〜流し〜仕上げ","色持ちのためのホームケア説明"], c:"決めた時間内に塗り終え、仕上がりが提案どおり。"}
+ ]},
+ {id:"perm", name:"パーマ", lead:"理論とワインディングの基本から、デザイン巻き、ホット系、メンズまで進めます。", steps:[
+  {k:"01",t:"パーマ理論と毛髪診断", g:"かかるしくみを理解し、髪に合う薬剤を選べる。", i:["1剤（還元）と2剤（酸化）の役割","薬剤の種類と強さの違い","太さ・硬さ・ダメージ・履歴の見方","前処理・中間処理・後処理の目的"], c:"髪の状態から薬剤とロッド径を選び、理由を説明できる。"},
+  {k:"02",t:"ワインディングの基本", g:"均一なテンションできれいに巻ける。", i:["ブロッキングとスライス幅","ペーパーの使い方と毛先の収め方","ステム（引き出し角度）とロッドの収まり","オールパーパスで全頭を巻く"], c:"ロッドが浮かず等間隔に並び、毛先が折れていない。"},
+  {k:"03",t:"デザイン巻き", g:"仕上がりのイメージからロッド配置を組み立てられる。", i:["平巻き・スパイラル・毛先巻きの使い分け","ロッド径とカールの大きさの関係","フォワードとリバースの配置","ピンパーマ"], c:"デザイン画どおりのカールが出ている。"},
+  {k:"04",t:"コールドパーマの施術", g:"薬剤塗布から仕上げまでを通して行える。", i:["1剤塗布と放置時間の管理","テストカールの見方","中間水洗と2剤塗布","ロッドアウト後のスタイリング説明"], c:"根元から毛先まで均一なリッジが出ている。"},
+  {k:"05",t:"デジタルパーマ・ホット系", g:"熱を使うパーマを安全に扱える。", i:["コールドとの違いと向いている髪質","軟化の見極め","ロッドの温度と加温時間","やけど防止と頭皮の保護"], c:"乾かしたときにねらったカールが再現できる。"},
+  {k:"06",t:"メンズパーマ", g:"短い髪でも動きと束感を作れる。", i:["短い毛の巻き方とロッド選定","ニュアンスパーマ・スパイラルの使い分け","トップとサイドのボリューム設計","スタイリング剤の選び方とつけ方"], c:"スタイリングした状態で形が決まる。"},
+  {k:"07",t:"モデル実践", g:"カウンセリングから仕上げ、家での乾かし方の説明まで行える。", i:["希望とライフスタイルの聞き取り","薬剤・ロッド設計の決定","施術〜仕上げ","乾かし方とスタイリングのレクチャー"], c:"モデルが自分で再現できる。"}
+ ]},
+ {id:"straight", name:"ストレート", lead:"毛髪診断と薬剤選定、アイロンワークを正確に行い、ダメージを抑えた仕上がりを目指します。", steps:[
+  {k:"01",t:"理論と毛髪診断", g:"くせの種類とダメージを見極められる。", i:["縮毛矯正のしくみ（還元・熱・酸化）","波状毛・捻転毛・連珠毛の違い","履歴（ブリーチ・カラー・前回の矯正）の確認","施術できない髪の判断"], c:"部位ごとの状態を言葉で説明し、施術の可否を判断できる。"},
+  {k:"02",t:"薬剤選定と塗布", g:"部位ごとに薬剤を塗り分けられる。", i:["アルカリ・酸性の使い分け","根元を頭皮から少し空けて塗る","新生部と既矯正部の塗り分け","毛先の保護"], c:"薬剤が頭皮についておらず、塗布量が均一。"},
+  {k:"03",t:"軟化チェックと流し", g:"適切なタイミングで流せる。", i:["軟化チェックの方法","部位による進み方の差","流し残しのないシャンプー","中間処理"], c:"過軟化・軟化不足がなく、先輩の判断と一致する。"},
+  {k:"04",t:"ドライとアイロンワーク", g:"熱で形を固定し、自然なストレートを作れる。", i:["水分を残さないドライ","アイロンの温度設定とスライス幅","テンションとスルーの速度","根元の折れを防ぐ入れ方、毛先の丸み"], c:"根元折れ・アイロン跡がなく、ツヤが出ている。"},
+  {k:"05",t:"2剤・仕上げ・アフター説明", g:"定着させ、持ちをよくする説明ができる。", i:["2剤塗布と放置時間","後処理とトリートメント","当日の過ごし方（結ぶ・濡らす）の説明","次回の時期の目安を伝える"], c:"お客様役が注意点を言い直せる。"},
+  {k:"06",t:"髪質改善・酸性ストレート", g:"ダメージ毛やブリーチ毛にも対応できる。", i:["酸性ストレートが向いている髪","髪質改善トリートメントとの違いと提案の仕方","前髪・顔まわりだけの部分矯正","カラーと同時に行うときの順番"], c:"髪の状態に合うメニューを選び、理由を説明できる。"},
+  {k:"07",t:"モデル実践", g:"診断から仕上げまで一人で行える。", i:["カウンセリングと毛髪診断","薬剤設計の決定","施術〜仕上げ","ホームケアの説明"], c:"決めた時間内に終わり、くせの戻りやダメージがない。"}
+ ]},
+ {id:"arrange", name:"ヘアアレンジ", lead:"ベース作りからアップスタイル、和装や式典まで。ヘアセットの予約に対応できる力をつけます。", steps:[
+  {k:"01",t:"道具とベース作り", g:"崩れないための土台を作れる。", i:["アイロン・ホットカーラー・ピンの種類と使い分け","スタイリング剤の選び方","ブロー・ベース巻き","逆毛の立て方"], c:"ベース巻きが均一で、根元が立ち上がっている。"},
+  {k:"02",t:"アイロン巻きの基本", g:"コテで均一なカールを作れる。", i:["フォワード・リバース・ミックス巻き","波巻き","温度と当てる時間","ストレートアイロンでの巻き方"], c:"左右のカールの大きさがそろっている。"},
+  {k:"03",t:"編み・ねじりの基本", g:"基本の技法をゆるまずに作れる。", i:["三つ編み・編み込み・裏編み込み","フィッシュボーン","ロープ編み・ねじり","くるりんぱ"], c:"編み目がそろい、引き出してもゆるまない。"},
+  {k:"04",t:"ダウン・ハーフアップ", g:"巻きおろしとハーフアップを仕上げられる。", i:["全体のバランスと毛束の引き出し","後れ毛の出し方","ヘアアクセサリーのつけ方","キープ力を上げる仕上げ"], c:"正面・横・後ろのどこから見てもバランスがよい。"},
+  {k:"05",t:"アップスタイル", g:"ピンで固定した崩れないアップを作れる。", i:["ゴムの結び方と土台作り","シニヨン・ギブソンタック","夜会巻き","アメピン・Uピンの留め方と隠し方"], c:"頭を振っても崩れず、ピンが見えていない。"},
+  {k:"06",t:"和装・式典のヘア", g:"成人式・卒業式・結婚式参列のスタイルに対応できる。", i:["着物・振袖に合うシルエット","かんざし・髪飾りの位置","面を整えるスタイルの作り方","着付け・メイクとの時間配分"], c:"衣装に合ったスタイルを、決めた時間内に仕上げられる。"},
+  {k:"07",t:"モデル実践", g:"希望の聞き取りから仕上げまで一人で行える。", i:["写真からイメージを読み取り、できる形を提案","施術時間の管理","崩れたときの直し方を伝える","仕上がりの写真を残す"], c:"予約時間内に、希望の写真に近い仕上がりになっている。"}
+ ]},
+ {id:"service", name:"接客", lead:"伸びる人とそうでない人のいちばんの差はカウンセリング。来店からお見送りまで、また来たいと思っていただく接客を身につけます。", steps:[
+  {k:"01",t:"お出迎えとご案内", g:"第一印象で安心していただける。", i:["笑顔とあいさつ、お名前の確認","お荷物・上着のお預かり","席へのご案内とクロス・タオルのつけ方","お待たせするときのひと言"], c:"ロールプレイで、来店から着席までよどみなく案内できる。"},
+  {k:"02",t:"カウンセリング", g:"悩みの本質にたどり着き、納得していただける提案ができる。", i:["「なぜ？」を適切な方向に重ねて、悩みの本質を探る","提案は「はい／いいえ」で答えられる質問で進める","気品のある言葉づかい（タメ口は使わなくてよい）","予約状況にかかわらず、かける時間と質を変えない"], c:"お客様役が「わかってもらえた」と感じ、仕上がりのイメージを共有できている。"},
+  {k:"03",t:"施術中の接客", g:"心地よく過ごしていただける。", i:["工程ごとの声かけ（これから行うこと・かかる時間）","会話の量をお客様に合わせる","シャンプー時の湯温・力加減の確認","ドリンク・雑誌・ひざ掛けへの気配り"], c:"お客様を一人で待たせる時間に、必ずひと言そえている。"},
+  {k:"04",t:"仕上げとホームケア提案", g:"家でも再現でき、必要な商品をおすすめできる。", i:["乾かし方・スタイリングを手元を見せながら説明","仕上がりを鏡で一緒に確認","悩みに合う商品を理由とともに紹介","押し売りにならない伝え方"], c:"お客様役が再現方法を自分の言葉で言える。"},
+  {k:"05",t:"次回提案とお見送り", g:"次回の来店をイメージしていただいて終える。", i:["次回の時期とメニューを具体的に伝える","「また来てほしい」を言葉で伝える","お会計と次回予約のご案内","出口までのお見送り"], c:"次回の時期と内容がお客様に伝わっている。"},
+  {k:"06",t:"ご満足いただけなかったとき", g:"納得いかないままお帰りにならないよう対応できる。", i:["仕上がりに納得されていない様子に気づく","その場で対応するのが第一","後ろに予約があるときは、きちんとお話しして空き時間か別日に対応","丸め込まない。裏でのお客様の言い方にも気をつける"], c:"ロールプレイで、言い訳をせずに対応の提案ができる。"},
+  {k:"07",t:"再来につなげる", g:"一人ひとりに合わせた行動で、生涯のお客様になっていただく。", i:["カルテに会話と提案内容を残す","前回の内容をふまえた声かけ","お客様を一人ひとりよく見て、その人に合った提案をする","毎月3つ目標を立て、翌月に振り返る"], c:"担当したお客様の前回の内容を、カルテを見て説明できる。"}
+ ]}
+];
+const SHOPS=["素 moto","白 silo","吉 kici"];
+const $=id=>document.getElementById(id);
+function start(BOOT){
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const mode=BOOT.mode;
+let assistants=BOOT.assistants||[], all=(mode==="check"&&BOOT.progress)||{};
+let mine=mode==="me"?(BOOT.progress||{}):{};
+let ui={tab:mode==="check"?"list":"manual",cat:MANUAL[0].id,aid:null};
+let checker="";try{checker=localStorage.getItem("sohaku-checker")||""}catch(e){}
+let toastT;
+function toast(t){const el=$("toast");el.textContent=t;el.className="show";clearTimeout(toastT);toastT=setTimeout(()=>{el.className=""},4500)}
+const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"]};
+function run(fn,args,ok){
+  document.body.classList.add("busy");
+  const q={fn};ARG[fn].forEach((n,i)=>{q[n]=args[i]});
+  api(q).then(r=>{document.body.classList.remove("busy");ok(r);render()},
+    ()=>{document.body.classList.remove("busy");toast("保存できませんでした。通信を確認して、もう一度押してください。");render()});
+}
+function person(id){return assistants.find(a=>a.id===id)}
+function stat(map,c){let p=0,g=0;if(map)c.steps.forEach(s=>{const r=map[c.id+"-"+s.k];if(r){if(r.g)g++;else if(r.p)p++}});return{p,g,t:c.steps.length}}
+function total(map){let p=0,g=0,t=0;MANUAL.forEach(c=>{const s=stat(map,c);p+=s.p;g+=s.g;t+=s.t});return{p,g,t}}
+
+function renderTabs(){
+  const el=$("tabs");
+  if(mode!=="check"){el.hidden=true;return}
+  el.hidden=false;
+  const cur=ui.tab==="detail"?"list":ui.tab;
+  el.innerHTML='<div class="in">'+[["list","進み具合の一覧"],["manual","マニュアル"],["members","メンバー管理"]]
+    .map(t=>`<button type="button" data-tab="${t[0]}" aria-current="${t[0]===cur}">${t[1]}</button>`).join("")+"</div>";
+}
+function renderNav(map){
+  $("nav").innerHTML=MANUAL.map(c=>{
+    const s=stat(map,c);
+    return `<button type="button" data-cat="${c.id}" aria-current="${c.id===ui.cat}">
+      <span class="row"><span class="name">${c.name}</span><span class="count">${map?"合格 "+s.g+" / "+s.t:s.t+" Step"}</span></span>
+      ${map?`<span class="bar"><i class="g" style="width:${s.g/s.t*100}%"></i><i class="p" style="width:${s.p/s.t*100}%"></i></span>`:""}</button>`;
+  }).join("");
+}
+function stateHtml(role,key,r){
+  if(role==="me"){
+    if(r.g)return `<span class="badge g">合格</span><span class="by">${esc(r.at)}${r.by?"　"+esc(r.by):""}</span>`;
+    return (r.p?'<span class="badge w">合格待ち</span>':"")+`<button type="button" class="btn ${r.p?"line small":""}" data-prac="${key}">${r.p?"練習済みを取り消す":"練習済みにする"}</button>`;
+  }
+  if(role==="check"){
+    if(r.g)return `<span class="badge g">合格</span><span class="by">${esc(r.at)}${r.by?"　"+esc(r.by):""}</span><button type="button" class="btn line small" data-pass="${key}">合格を取り消す</button>`;
+    return `<span class="badge ${r.p?"":"w"}">${r.p?"本人：練習済み":"本人：まだ"}</span><button type="button" class="btn red" data-pass="${key}">合格にする</button>`;
+  }
+  return "";
+}
+function stepsHtml(c,map,role){
+  return '<ol class="steps">'+c.steps.map((s,n)=>{
+    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r);
+    return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
+      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>
+      <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="crit"><b>合格の目安</b>${esc(s.c)}</p>
+      ${st?`<div class="state">${st}</div>`:""}</div></li>`;
+  }).join("")+"</ol>";
+}
+const LEGEND='<p class="legend"><span class="lg">合格（先輩・店長が付ける）</span><span class="lp">練習済み（本人が付ける）</span><span>まだ</span></p>';
+function renderManual(map,role,head){
+  $("wrap").className="wrap";
+  renderNav(map);
+  const c=MANUAL.find(x=>x.id===ui.cat);
+  $("main").innerHTML=(head||"")+`<h2>${c.name}</h2><p class="lead">${esc(c.lead)}</p>`+(map?LEGEND:"")+stepsHtml(c,map,role);
+}
+function renderList(){
+  $("wrap").className="wrap single";$("nav").innerHTML="";
+  let h='<h2>進み具合の一覧</h2><p class="lead">数字は「合格した数 / Stepの数」です。名前を押すと、Stepごとに合格を付けられます。</p>';
+  if(!assistants.length){h+='<p class="empty">まだアシスタントが登録されていません。「メンバー管理」から追加してください。</p>'}
+  else{
+    h+='<div class="scroll"><table><thead><tr><th>名前</th>'+MANUAL.map(c=>`<th>${c.name}</th>`).join("")+"<th>合計</th></tr></thead><tbody>"+
+    assistants.map(a=>{
+      const m=all[a.id]||{}, tt=total(m);
+      return `<tr><th><button type="button" data-open="${esc(a.id)}">${esc(a.name)}</button><small>${esc(a.shop)}</small></th>`+
+        MANUAL.map(c=>{const s=stat(m,c);return `<td><b>${s.g}</b> / ${s.t}<small>${s.p?"合格待ち "+s.p:"　"}</small></td>`}).join("")+
+        `<td><b>${tt.g}</b> / ${tt.t}<small>${tt.p?"合格待ち "+tt.p:"　"}</small></td></tr>`;
+    }).join("")+"</tbody></table></div>";
+  }
+  h+='<p class="note">「合格待ち」は、本人が練習済みを付けていて、まだ合格が付いていないStepの数です。</p><p style="margin-top:16px"><button type="button" class="btn line small" id="reload">最新の状態に更新</button></p>';
+  $("main").innerHTML=h;
+}
+function renderDetail(){
+  const a=person(ui.aid);
+  if(!a){ui.tab="list";return renderList()}
+  const head=`<p style="margin:0 0 12px"><button type="button" class="btn line small" data-tab="list">一覧にもどる</button></p>
+   <div class="field"><strong>${esc(a.name)} さん（${esc(a.shop)}）</strong><label for="checker">合格を付ける人の名前</label><input type="text" id="checker" maxlength="20" value="${esc(checker)}" placeholder="例：対馬"></div>`;
+  renderManual(all[a.id]||{},"check",head);
+}
+function renderMembers(){
+  $("wrap").className="wrap single";$("nav").innerHTML="";
+  $("main").innerHTML=`<h2>メンバー管理</h2><p class="lead">アシスタントを追加すると、その人専用のリンクができます。リンクを本人に送ってください。</p>
+  <div class="field"><label for="newName">名前</label><input type="text" id="newName" maxlength="20">
+   <label for="newShop">店舗</label><select id="newShop">${SHOPS.map(s=>`<option>${s}</option>`).join("")}</select>
+   <button type="button" class="btn" id="addBtn">追加する</button></div>
+  <h3 class="sec">アシスタント</h3>`+
+  (assistants.length?'<ul class="members">'+assistants.map(a=>`<li><div class="top"><strong>${esc(a.name)}<small style="font-weight:400;color:var(--muted)">　${esc(a.shop)}</small></strong><button type="button" class="btn line small" data-remove="${esc(a.id)}">一覧から外す</button></div>
+    <div class="link"><input type="text" readonly aria-label="${esc(a.name)}さん専用リンク" value="${esc(BOOT.base+"?a="+a.id)}"><button type="button" class="btn small" data-copy="1">コピー</button></div></li>`).join("")+"</ul>"
+   :'<p class="empty">まだ登録されていません。</p>')+
+  `<h3 class="sec">先輩・店長用リンク（このページ）</h3>
+  <ul class="members"><li><div class="link"><input type="text" readonly aria-label="先輩・店長用リンク" value="${esc(BOOT.base+"?k="+BOOT.key)}"><button type="button" class="btn small" data-copy="1">コピー</button></div>
+  <p class="note" style="margin:0">このリンクを知っている人は、合格を付けたりメンバーを変えたりできます。アシスタントには送らないでください。</p></li></ul>
+  <h3 class="sec">見るだけのリンク</h3>
+  <ul class="members"><li><div class="link"><input type="text" readonly aria-label="見るだけのリンク" value="${esc(BOOT.base)}"><button type="button" class="btn small" data-copy="1">コピー</button></div>
+  <p class="note" style="margin:0">マニュアルだけが見られます。進み具合は記録されません。</p></li></ul>`;
+}
+function render(){
+  $("who").textContent=mode==="me"?BOOT.me.name+" さん":mode==="check"?"先輩・店長用":"閲覧のみ";
+  renderTabs();
+  if(mode==="me")return renderManual(mine,"me");
+  if(mode==="check"){
+    if(ui.tab==="list")return renderList();
+    if(ui.tab==="detail")return renderDetail();
+    if(ui.tab==="members")return renderMembers();
+    return renderManual(null,"view");
+  }
+  renderManual(null,"view",'<p class="empty" style="margin:0 0 20px">進み具合を記録するには、自分専用のリンクから開いてください。</p>');
+}
+document.addEventListener("input",e=>{if(e.target.id==="checker")checker=e.target.value});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b||document.body.classList.contains("busy"))return;
+  const d=b.dataset;
+  if(d.tab){ui.tab=d.tab;render();window.scrollTo(0,0)}
+  else if(d.cat){ui.cat=d.cat;render()}
+  else if(d.open){ui.aid=d.open;ui.tab="detail";render();window.scrollTo(0,0)}
+  else if(d.prac){const r=mine[d.prac]||{};run("setPracticed",[BOOT.me.id,d.prac,!r.p],m=>{mine=m})}
+  else if(d.pass){
+    const aid=ui.aid, r=(all[aid]||{})[d.pass]||{};
+    if(!r.g){
+      const n=checker.trim();
+      if(!n){toast("合格を付ける人の名前を入力してください。");const c=$("checker");if(c)c.focus();return}
+      try{localStorage.setItem("sohaku-checker",n)}catch(err){}
+    }
+    run("setPassed",[BOOT.key,aid,d.pass,!r.g,checker.trim()],m=>{all[aid]=m});
+  }
+  else if(b.id==="addBtn"){
+    const n=$("newName").value.trim();
+    if(!n){toast("名前を入力してください。");$("newName").focus();return}
+    run("addAssistant",[BOOT.key,n,$("newShop").value],s=>{assistants=s.assistants;all=s.progress;toast(n+" さんを追加しました。")});
+  }
+  else if(d.remove){
+    if(d.armed){run("removeAssistant",[BOOT.key,d.remove],s=>{assistants=s.assistants;all=s.progress})}
+    else{d.armed="1";b.textContent="もう一度押すと外します";b.classList.add("red");b.classList.remove("line")}
+  }
+  else if(d.copy){
+    const inp=b.parentElement.querySelector("input");inp.focus();inp.select();
+    const done=()=>toast("コピーしました。");
+    const manual=()=>{let ok=false;try{ok=document.execCommand("copy")}catch(err){}toast(ok?"コピーしました。":"リンクを選択しました。そのままコピーしてください。")};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inp.value).then(done,manual);else manual();
+  }
+  else if(b.id==="reload"){run("refresh",[BOOT.key],s=>{assistants=s.assistants;all=s.progress})}
+});
+render();
+}
+(function(){
+  const p=new URLSearchParams(location.search), k=p.get("k"), a=p.get("a");
+  const base=location.origin+location.pathname;
+  if(!k&&!a){start({mode:"view",base});return}
+  const main=$("main");
+  const load=()=>{
+    main.innerHTML='<p class="empty">読み込んでいます…</p>';
+    api({fn:"boot",k:k||"",a:a||""}).then(b=>{b.base=base;start(b)},()=>{
+      main.innerHTML='<p class="empty">読み込めませんでした。通信を確認して、もう一度お試しください。</p><p style="margin-top:12px"><button type="button" class="btn" id="retry">もう一度読み込む</button></p>';
+      $("retry").onclick=load;
+    });
+  };
+  $("wrap").className="wrap single";
+  load();
+})();
+</script>
+</body>
+</html>
