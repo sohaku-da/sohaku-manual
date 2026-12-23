@@ -87,6 +87,27 @@ td b{color:var(--accent)}
 .members .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 .members .link{display:flex;gap:8px}
 .members .link input{flex:1}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 20px}
+.need div{background:var(--surface);border:1px solid var(--line);padding:10px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.need span{display:block;color:var(--muted)}
+.need strong{font-size:22px;color:var(--accent)}
+.need .bar{margin-top:6px}
+.rec{background:var(--surface);border:1px solid var(--line);margin-top:10px}
+.rec summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rec summary .score{margin-left:auto;color:var(--accent);font-size:18px}
+.rec .d{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.recbody{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.recbody dl{margin:0}
+.recbody dt{font-weight:700;margin-top:12px;display:flex;align-items:center;gap:8px}
+.recbody dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.form{background:var(--surface);border:2px solid var(--ink);padding:18px 20px;display:grid;gap:16px;margin-bottom:20px}
+.form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.form label,.form legend{font-weight:700;font-size:14px;display:block;margin-bottom:4px;padding:0}
+.form input[type=text],.form input[type=date],.form input[type=time],.form input[type=number],.form textarea{width:100%;background:#fff;border:1px solid #9a9a9a;padding:7px 10px;font:inherit;color:inherit}
+.form textarea{min-height:64px;resize:vertical;display:block}
+.form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.opts label{font-weight:400;display:inline-flex;align-items:center;gap:6px;margin:0}
 h3.sec{font-size:15px;margin:28px 0 10px;letter-spacing:.04em}
 .note{color:var(--muted);font-size:13px;margin:8px 0 0}
 .empty{background:var(--surface);border:1px dashed #9a9a9a;padding:20px;color:var(--muted)}
@@ -127,7 +148,7 @@ const MANUAL = [
   {k:"05",t:"顔まわり・前髪・量感調整", g:"似合わせの仕上げができる。", i:["前髪の幅・奥行き・厚みの決め方","顔まわりのレイヤーの入れ方","セニングの入れる位置と量","スライドカット・ポイントカットで質感を整える"], c:"骨格と毛量に合わせて、理由を説明しながら切れる。"},
   {k:"06",t:"メンズ・ショート", g:"刈り上げとショートのフォルムを作れる。", i:["クリッパーとシザーオーバーコーム","もみあげ・えりあしの処理","骨格補正（ハチ・絶壁）","スタイリングまでの仕上げ"], c:"刈り上げのグラデーションにムラがなく、シルエットが整っている。"},
   {k:"07",t:"ウィッグ実践", g:"ウィッグで、ひとつのスタイルを最初から最後まで通して仕上げられる。", i:["スタイル写真を見て、ベース・段・量感の設計を言葉にする","ベースカット〜ドライ〜仕上げカットを通しで行う","時間を計り、工程ごとのかかった時間を記録する","先輩のチェックを受け、直す点を次の1体に反映する"], c:"写真のスタイルを決めた時間内に再現でき、左右差や切り残しがない。"},
-  {k:"08",t:"モデル実践", m:[["レディース",40],["メンズ",40]], g:"カウンセリングから仕上げまでを一人で、営業と同じ流れで行える。", i:["希望の聞き取りとスタイル提案","ベースカット〜ドライ〜仕上げカット","ホームケアとスタイリングの説明","先輩からのフィードバックを記録する"], c:"決めた時間内に仕上がり、モデルが再現方法を理解している。"}
+  {k:"08",t:"モデル実践", m:[["カット（レディース）","レディース",40],["カット（メンズ）","メンズ",40]], g:"カウンセリングから仕上げまでを一人で、営業と同じ流れで行える。", i:["希望の聞き取りとスタイル提案","ベースカット〜ドライ〜仕上げカット","ホームケアとスタイリングの説明","先輩からのフィードバックを記録する"], c:"決めた時間内に仕上がり、モデルが再現方法を理解している。"}
  ]},
  {id:"color", name:"カラー", lead:"薬剤の理解から塗布の正確さ、ブリーチやデザインカラーまで段階的に身につけます。", steps:[
   {k:"01",t:"薬剤知識と安全", g:"薬剤のしくみを理解し、安全に施術の準備ができる。", i:["レベルとトーン、アンダーカラーの考え方","アルカリカラー・酸性カラー・ブリーチの違い","オキシ濃度の使い分けと調合比率","パッチテスト、頭皮保護、肌についた薬剤の処理"], c:"希望色と現状から、使う薬剤と調合を理由つきで説明できる。"},
@@ -136,7 +157,7 @@ const MANUAL = [
   {k:"04",t:"グレイカラー", g:"白髪をしっかり染めながら、希望の明るさに仕上げる。", i:["白髪率の見極め","ファッションカラーとのミックス比率","染まりにくい部位（顔まわり・分け目）の塗布量","放置時間とチェック"], c:"白髪の浮きがなく、明るさが希望どおり。"},
   {k:"05",t:"ブリーチ・ハイトーン", g:"ムラなく均一に抜き、ねらった色をのせられる。", i:["塗布順（中間→毛先→根元）と塗布量","既ブリーチ部とのつなぎ","ケアブリーチと頭皮・毛髪の状態確認","オンカラーの色選びと放置時間"], c:"抜けムラがなく、オンカラー後の色が均一。"},
   {k:"06",t:"デザインカラー", g:"ホイルワークと手塗りでデザインを作れる。", i:["ウィービングとスライシング","ハイライト・ローライトの配置","手塗りハイライト（バレイヤージュ）","グラデーションカラー（オンブレ）のぼかし方"], c:"ホイルの折り目がそろい、根元ににじみがない。"},
-  {k:"07",t:"モデル実践", m:[["カラー",30]], g:"カウンセリングから色の提案、仕上げまで一人で行える。", i:["履歴の聞き取りと毛髪診断","色の提案と次回以降のプラン説明","塗布〜流し〜仕上げ","色持ちのためのホームケア説明"], c:"決めた時間内に塗り終え、仕上がりが提案どおり。"}
+  {k:"07",t:"モデル実践", m:[["カラー","カラー",30]], g:"カウンセリングから色の提案、仕上げまで一人で行える。", i:["履歴の聞き取りと毛髪診断","色の提案と次回以降のプラン説明","塗布〜流し〜仕上げ","色持ちのためのホームケア説明"], c:"決めた時間内に塗り終え、仕上がりが提案どおり。"}
  ]},
  {id:"perm", name:"パーマ", lead:"理論とワインディングの基本から、デザイン巻き、ホット系、メンズまで進めます。", steps:[
   {k:"01",t:"パーマ理論と毛髪診断", g:"かかるしくみを理解し、髪に合う薬剤を選べる。", i:["1剤（還元）と2剤（酸化）の役割","薬剤の種類と強さの違い","太さ・硬さ・ダメージ・履歴の見方","前処理・中間処理・後処理の目的"], c:"髪の状態から薬剤とロッド径を選び、理由を説明できる。"},
@@ -145,7 +166,7 @@ const MANUAL = [
   {k:"04",t:"コールドパーマの施術", g:"薬剤塗布から仕上げまでを通して行える。", i:["1剤塗布と放置時間の管理","テストカールの見方","中間水洗と2剤塗布","ロッドアウト後のスタイリング説明"], c:"根元から毛先まで均一なリッジが出ている。"},
   {k:"05",t:"デジタルパーマ・ホット系", g:"熱を使うパーマを安全に扱える。", i:["コールドとの違いと向いている髪質","軟化の見極め","ロッドの温度と加温時間","やけど防止と頭皮の保護"], c:"乾かしたときにねらったカールが再現できる。"},
   {k:"06",t:"メンズパーマ", g:"短い髪でも動きと束感を作れる。", i:["短い毛の巻き方とロッド選定","ニュアンスパーマ・スパイラルの使い分け","トップとサイドのボリューム設計","スタイリング剤の選び方とつけ方"], c:"スタイリングした状態で形が決まる。"},
-  {k:"07",t:"モデル実践", m:[["パーマ",20]], g:"カウンセリングから仕上げ、家での乾かし方の説明まで行える。", i:["希望とライフスタイルの聞き取り","薬剤・ロッド設計の決定","施術〜仕上げ","乾かし方とスタイリングのレクチャー"], c:"モデルが自分で再現できる。"}
+  {k:"07",t:"モデル実践", m:[["パーマ","パーマ",20]], g:"カウンセリングから仕上げ、家での乾かし方の説明まで行える。", i:["希望とライフスタイルの聞き取り","薬剤・ロッド設計の決定","施術〜仕上げ","乾かし方とスタイリングのレクチャー"], c:"モデルが自分で再現できる。"}
  ]},
  {id:"straight", name:"ストレート", lead:"毛髪診断と薬剤選定、アイロンワークを正確に行い、ダメージを抑えた仕上がりを目指します。", steps:[
   {k:"01",t:"理論と毛髪診断", g:"くせの種類とダメージを見極められる。", i:["縮毛矯正のしくみ（還元・熱・酸化）","波状毛・捻転毛・連珠毛の違い","履歴（ブリーチ・カラー・前回の矯正）の確認","施術できない髪の判断"], c:"部位ごとの状態を言葉で説明し、施術の可否を判断できる。"},
@@ -154,7 +175,7 @@ const MANUAL = [
   {k:"04",t:"ドライとアイロンワーク", g:"熱で形を固定し、自然なストレートを作れる。", i:["水分を残さないドライ","アイロンの温度設定とスライス幅","テンションとスルーの速度","根元の折れを防ぐ入れ方、毛先の丸み"], c:"根元折れ・アイロン跡がなく、ツヤが出ている。"},
   {k:"05",t:"2剤・仕上げ・アフター説明", g:"定着させ、持ちをよくする説明ができる。", i:["2剤塗布と放置時間","後処理とトリートメント","当日の過ごし方（結ぶ・濡らす）の説明","次回の時期の目安を伝える"], c:"お客様役が注意点を言い直せる。"},
   {k:"06",t:"髪質改善・酸性ストレート", g:"ダメージ毛やブリーチ毛にも対応できる。", i:["酸性ストレートが向いている髪","髪質改善トリートメントとの違いと提案の仕方","前髪・顔まわりだけの部分矯正","カラーと同時に行うときの順番"], c:"髪の状態に合うメニューを選び、理由を説明できる。"},
-  {k:"07",t:"モデル実践", m:[["ストレート",20]], g:"診断から仕上げまで一人で行える。", i:["カウンセリングと毛髪診断","薬剤設計の決定","施術〜仕上げ","ホームケアの説明"], c:"決めた時間内に終わり、くせの戻りやダメージがない。"}
+  {k:"07",t:"モデル実践", m:[["ストレート","ストレート",20]], g:"診断から仕上げまで一人で行える。", i:["カウンセリングと毛髪診断","薬剤設計の決定","施術〜仕上げ","ホームケアの説明"], c:"決めた時間内に終わり、くせの戻りやダメージがない。"}
  ]},
  {id:"arrange", name:"ヘアアレンジ", lead:"ベース作りからアップスタイル、和装や式典まで。ヘアセットの予約に対応できる力をつけます。", steps:[
   {k:"01",t:"道具とベース作り", g:"崩れないための土台を作れる。", i:["アイロン・ホットカーラー・ピンの種類と使い分け","スタイリング剤の選び方","ブロー・ベース巻き","逆毛の立て方"], c:"ベース巻きが均一で、根元が立ち上がっている。"},
@@ -182,16 +203,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const mode=BOOT.mode;
 let assistants=BOOT.assistants||[], all=(mode==="check"&&BOOT.progress)||{};
 let mine=mode==="me"?(BOOT.progress||{}):{};
-let ui={tab:mode==="check"?"list":"manual",cat:MANUAL[0].id,aid:null};
+let ui={tab:mode==="check"?"list":"manual",cat:MANUAL[0].id,aid:null,edit:null};
+let recs=mode==="me"?(BOOT.records||[]):[], allRecs=(mode==="check"&&BOOT.records)||{};
+const MENUS=["カット（レディース）","カット（メンズ）","カラー","パーマ","ストレート","その他"];
+const NEED=[["カット（レディース）",40],["カット（メンズ）",40],["カラー",30],["パーマ",20],["ストレート",20]];
+const ITEMS=["カウンセリング","技術","接客","時間管理","仕上げ"];
+const RATES=[["◎","よくできた"],["○","できた"],["△","課題あり"]];
+function recsNow(){return mode==="me"?recs:(mode==="check"&&ui.tab==="detail"&&ui.aid?(allRecs[ui.aid]||[]):null)}
+function countMenu(list,label){return list.filter(r=>r.f[2].split("、").includes(label)).length}
+function durText(a,b){
+  if(!/^\d\d:\d\d$/.test(a)||!/^\d\d:\d\d$/.test(b))return "";
+  const d=(+b.slice(0,2)*60+ +b.slice(3))-(+a.slice(0,2)*60+ +a.slice(3));
+  if(!(d>0))return "";
+  return (d>=60?Math.floor(d/60)+"時間":"")+(d%60?d%60+"分":"");
+}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 let checker="";try{checker=localStorage.getItem("sohaku-checker")||""}catch(e){}
 let toastT;
 function toast(t){const el=$("toast");el.textContent=t;el.className="show";clearTimeout(toastT);toastT=setTimeout(()=>{el.className=""},4500)}
-const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"]};
-function run(fn,args,ok){
+const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],deleteRecord:["aid","id"]};
+function run(fn,args,ok,keep){
   document.body.classList.add("busy");
   const q={fn};ARG[fn].forEach((n,i)=>{q[n]=args[i]});
   api(q).then(r=>{document.body.classList.remove("busy");ok(r);render()},
-    ()=>{document.body.classList.remove("busy");toast("保存できませんでした。通信を確認して、もう一度押してください。");render()});
+    ()=>{document.body.classList.remove("busy");toast("保存できませんでした。通信を確認して、もう一度押してください。");if(!keep)render()});
 }
 function person(id){return assistants.find(a=>a.id===id)}
 function stat(map,c){let p=0,g=0;if(map)c.steps.forEach(s=>{const r=map[c.id+"-"+s.k];if(r){if(r.g)g++;else if(r.p)p++}});return{p,g,t:c.steps.length}}
@@ -211,7 +246,41 @@ function renderNav(map){
     return `<button type="button" data-cat="${c.id}" aria-current="${c.id===ui.cat}">
       <span class="row"><span class="name">${c.name}</span><span class="count">${map?"合格 "+s.g+" / "+s.t:s.t+" Step"}</span></span>
       ${map?`<span class="bar"><i class="g" style="width:${s.g/s.t*100}%"></i><i class="p" style="width:${s.p/s.t*100}%"></i></span>`:""}</button>`;
-  }).join("");
+  }).join("")+(map?`<button type="button" data-cat="models" aria-current="${ui.cat==="models"}" style="margin-top:10px;border-top:1px solid var(--line)">
+      <span class="row"><span class="name">モデル施術の記録</span><span class="count">${recsNow().length}件</span></span></button>`:"");
+}
+function recHtml(r,role){
+  const f=r.f, dur=durText(f[3],f[4]);
+  return `<details class="rec"><summary><span class="d">${esc(f[0].replace(/-/g,"/"))}</span><strong>${esc(f[1])}</strong><span>${esc(f[2])}</span>
+    <span class="d">${f[3]?"予約 "+esc(f[3]):""}${f[4]?"　会計 "+esc(f[4]):""}${dur?"（"+dur+"）":""}</span>${f[5]!==""?`<b class="score">${esc(f[5])}点</b>`:""}</summary>
+    <div class="recbody"><dl>${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
+    <dt>全体を通して</dt><dd>${f[16]?esc(f[16]):"（記入なし）"}</dd></dl>
+    ${role==="me"?`<p class="state"><button type="button" class="btn line small" data-recedit="${esc(r.id)}">編集する</button><button type="button" class="btn line small" data-recdel="${esc(r.id)}">削除する</button></p>`:""}</div></details>`;
+}
+function formHtml(r){
+  const f=r?r.f:[today(),"","","","","","","","","","","","","","","",""], ms=f[2]?f[2].split("、"):[];
+  return `<div class="form"><h3 style="margin:0">${r?"記録を編集する":"記録を追加する"}</h3>
+   <div class="grid"><div><label for="fDate">日付</label><input type="date" id="fDate" value="${esc(f[0])}"></div>
+    <div><label for="fModel">モデル名</label><input type="text" id="fModel" maxlength="30" value="${esc(f[1])}"></div>
+    <div><label for="fT1">予約時間</label><input type="time" id="fT1" value="${esc(f[3])}"></div>
+    <div><label for="fT2">会計時間</label><input type="time" id="fT2" value="${esc(f[4])}"></div>
+    <div><label for="fScore">総合点数（100点満点）</label><input type="number" id="fScore" min="0" max="100" inputmode="numeric" value="${esc(f[5])}"></div></div>
+   <fieldset><legend>メニュー（複数選べます）</legend><div class="opts">${MENUS.map((m,i)=>`<label for="fMenu${i}"><input type="checkbox" id="fMenu${i}" name="fMenu" value="${m}" ${ms.includes(m)?"checked":""}>${m}</label>`).join("")}</div></fieldset>
+   ${ITEMS.map((n,i)=>`<fieldset><legend>${n}</legend><div class="opts">${RATES.map((x,j)=>`<label for="fR${i}_${j}"><input type="radio" id="fR${i}_${j}" name="fR${i}" value="${x[0]}" ${f[6+i*2]===x[0]?"checked":""}>${x[0]} ${x[1]}</label>`).join("")}</div>
+     <label for="fX${i}">反省</label><textarea id="fX${i}" maxlength="1000">${esc(f[7+i*2])}</textarea></fieldset>`).join("")}
+   <fieldset><legend>全体を通して</legend><textarea id="fAll" maxlength="1000" aria-label="全体を通しての反省">${esc(f[16])}</textarea></fieldset>
+   <p class="note" style="margin:0">記録は先輩・店長も見られます。</p>
+   <div class="state" style="margin:0"><button type="button" class="btn red" id="recSave">保存する</button><button type="button" class="btn line" id="recCancel">やめる</button></div></div>`;
+}
+function modelsHtml(role){
+  const list=recsNow().slice().sort((a,b)=>a.f[0]<b.f[0]?1:a.f[0]>b.f[0]?-1:0);
+  let h=`<h2>モデル施術の記録</h2><p class="lead">${role==="me"?"モデルを担当したら、その日のうちに記録と反省を残します。メニューごとの人数は自動で数えます。":"本人が残した記録と反省です。押すと内容が開きます。"}</p>
+   <div class="need">${NEED.map(n=>{const c=countMenu(list,n[0]);return `<div><span>${n[0]}</span><strong>${c}</strong> / ${n[1]}人<span class="bar"><i class="g" style="width:${Math.min(100,c/n[1]*100)}%"></i></span></div>`}).join("")}</div>`;
+  if(role==="me"){
+    const cur=ui.edit&&ui.edit!=="new"?list.find(r=>r.id===ui.edit):null;
+    h+=ui.edit?formHtml(cur):'<p style="margin:0 0 16px"><button type="button" class="btn red" id="recNew">記録を追加する</button></p>';
+  }
+  return h+(list.length?list.map(r=>recHtml(r,role)).join(""):'<p class="empty">まだ記録がありません。</p>');
 }
 function stateHtml(role,key,r){
   if(role==="me"){
@@ -225,10 +294,11 @@ function stateHtml(role,key,r){
   return "";
 }
 function stepsHtml(c,map,role){
+  const list=recsNow();
   return '<ol class="steps">'+c.steps.map((s,n)=>{
     const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r);
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
-      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[0])} <strong>${x[1]}</strong>人</span>`).join("")}</p>`:""}
+      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       <p class="crit"><b>合格の目安</b>${esc(s.c)}</p>
       ${st?`<div class="state">${st}</div>`:""}</div></li>`;
@@ -237,7 +307,9 @@ function stepsHtml(c,map,role){
 const LEGEND='<p class="legend"><span class="lg">合格（先輩・店長が付ける）</span><span class="lp">練習済み（本人が付ける）</span><span>まだ</span></p>';
 function renderManual(map,role,head){
   $("wrap").className="wrap";
+  if(ui.cat==="models"&&!map)ui.cat=MANUAL[0].id;
   renderNav(map);
+  if(ui.cat==="models"){$("main").innerHTML=(head||"")+modelsHtml(role);return}
   const c=MANUAL.find(x=>x.id===ui.cat);
   $("main").innerHTML=(head||"")+`<h2>${c.name}</h2><p class="lead">${esc(c.lead)}</p>`+(map?LEGEND:"")+stepsHtml(c,map,role);
 }
@@ -246,12 +318,12 @@ function renderList(){
   let h='<h2>進み具合の一覧</h2><p class="lead">数字は「合格した数 / Stepの数」です。名前を押すと、Stepごとに合格を付けられます。</p>';
   if(!assistants.length){h+='<p class="empty">まだアシスタントが登録されていません。「メンバー管理」から追加してください。</p>'}
   else{
-    h+='<div class="scroll"><table><thead><tr><th>名前</th>'+MANUAL.map(c=>`<th>${c.name}</th>`).join("")+"<th>合計</th></tr></thead><tbody>"+
+    h+='<div class="scroll"><table><thead><tr><th>名前</th>'+MANUAL.map(c=>`<th>${c.name}</th>`).join("")+"<th>合計</th><th>モデル</th></tr></thead><tbody>"+
     assistants.map(a=>{
       const m=all[a.id]||{}, tt=total(m);
       return `<tr><th><button type="button" data-open="${esc(a.id)}">${esc(a.name)}</button><small>${esc(a.shop)}</small></th>`+
         MANUAL.map(c=>{const s=stat(m,c);return `<td><b>${s.g}</b> / ${s.t}<small>${s.p?"合格待ち "+s.p:"　"}</small></td>`}).join("")+
-        `<td><b>${tt.g}</b> / ${tt.t}<small>${tt.p?"合格待ち "+tt.p:"　"}</small></td></tr>`;
+        `<td><b>${tt.g}</b> / ${tt.t}<small>${tt.p?"合格待ち "+tt.p:"　"}</small></td><td>${(allRecs[a.id]||[]).length}件<small>　</small></td></tr>`;
     }).join("")+"</tbody></table></div>";
   }
   h+='<p class="note">「合格待ち」は、本人が練習済みを付けていて、まだ合格が付いていないStepの数です。</p><p style="margin-top:16px"><button type="button" class="btn line small" id="reload">最新の状態に更新</button></p>';
@@ -299,7 +371,27 @@ document.addEventListener("click",e=>{
   if(!b||document.body.classList.contains("busy"))return;
   const d=b.dataset;
   if(d.tab){ui.tab=d.tab;render();window.scrollTo(0,0)}
-  else if(d.cat){ui.cat=d.cat;render()}
+  else if(d.cat){ui.cat=d.cat;ui.edit=null;render()}
+  else if(b.id==="recNew"){ui.edit="new";render()}
+  else if(b.id==="recCancel"){ui.edit=null;render()}
+  else if(d.recedit){ui.edit=d.recedit;render();window.scrollTo(0,0)}
+  else if(d.recdel){
+    if(d.armed){run("deleteRecord",[BOOT.me.id,d.recdel],l=>{recs=l;toast("削除しました。")})}
+    else{d.armed="1";b.textContent="もう一度押すと削除します";b.classList.add("red");b.classList.remove("line")}
+  }
+  else if(b.id==="recSave"){
+    const v=id=>$(id).value.trim();
+    const menus=Array.from(document.querySelectorAll('input[name="fMenu"]:checked')).map(x=>x.value);
+    if(!v("fDate")){toast("日付を入れてください。");$("fDate").focus();return}
+    if(!v("fModel")){toast("モデル名を入れてください。");$("fModel").focus();return}
+    if(!menus.length){toast("メニューを1つ以上選んでください。");$("fMenu0").focus();return}
+    const sc=v("fScore");
+    if(sc!==""&&!(+sc>=0&&+sc<=100)){toast("総合点数は0〜100で入れてください。");$("fScore").focus();return}
+    const f=[v("fDate"),v("fModel"),menus.join("、"),v("fT1"),v("fT2"),sc];
+    ITEMS.forEach((n,i)=>{const r=document.querySelector(`input[name="fR${i}"]:checked`);f.push(r?r.value:"",v("fX"+i))});
+    f.push(v("fAll"));
+    run("saveRecord",[BOOT.me.id,{id:ui.edit==="new"?"":ui.edit,f}],l=>{recs=l;ui.edit=null;toast("保存しました。");window.scrollTo(0,0)},true);
+  }
   else if(d.open){ui.aid=d.open;ui.tab="detail";render();window.scrollTo(0,0)}
   else if(d.prac){const r=mine[d.prac]||{};run("setPracticed",[BOOT.me.id,d.prac,!r.p],m=>{mine=m})}
   else if(d.pass){
@@ -314,10 +406,10 @@ document.addEventListener("click",e=>{
   else if(b.id==="addBtn"){
     const n=$("newName").value.trim();
     if(!n){toast("名前を入力してください。");$("newName").focus();return}
-    run("addAssistant",[BOOT.key,n,$("newShop").value],s=>{assistants=s.assistants;all=s.progress;toast(n+" さんを追加しました。")});
+    run("addAssistant",[BOOT.key,n,$("newShop").value],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{};toast(n+" さんを追加しました。")});
   }
   else if(d.remove){
-    if(d.armed){run("removeAssistant",[BOOT.key,d.remove],s=>{assistants=s.assistants;all=s.progress})}
+    if(d.armed){run("removeAssistant",[BOOT.key,d.remove],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
     else{d.armed="1";b.textContent="もう一度押すと外します";b.classList.add("red");b.classList.remove("line")}
   }
   else if(d.copy){
@@ -326,7 +418,7 @@ document.addEventListener("click",e=>{
     const manual=()=>{let ok=false;try{ok=document.execCommand("copy")}catch(err){}toast(ok?"コピーしました。":"リンクを選択しました。そのままコピーしてください。")};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inp.value).then(done,manual);else manual();
   }
-  else if(b.id==="reload"){run("refresh",[BOOT.key],s=>{assistants=s.assistants;all=s.progress})}
+  else if(b.id==="reload"){run("refresh",[BOOT.key],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
 });
 render();
 }
