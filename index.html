@@ -215,6 +215,9 @@ const HINTS=["悩みの本質は何だったか。「なぜ？」を重ねて聞
  "お客様を一人で待たせたときに声をかけたか。次回の時期と内容を伝えたか。",
  "予定より何分ずれたか。どの工程で時間がかかったか。",
  "鏡で一緒に確認したか。お客様は家での再現方法を自分の言葉で言えたか。"];
+const CHEM=[["カラー",17,"例：根元 8NB：6A＝2：1、OX6% 1：1／毛先 10NB、OX3%","例：根元25分、毛先10分"],
+ ["パーマ",19,"例：1剤 チオ系、2剤 ブロム。ロッド 20〜26mm、平巻き","例：1剤12分、2剤5分を2回"],
+ ["ストレート",21,"例：根元 アルカリ、中間〜毛先 酸性。アイロン170℃","例：1剤15分、2剤7分"]];
 const PARTS=[["よかった点","具体的な場面や言葉で書く"],["課題と、その原因","何が起きたか。なぜそうなったか"],["次回やること","次に変える行動を1つ"]];
 function splitRef(t){
   const m=t.match(/^【よかった点】([\s\S]*?)\n【課題と、その原因】([\s\S]*?)\n【次回やること】([\s\S]*)$/);
@@ -265,12 +268,13 @@ function recHtml(r,role){
   const f=r.f, dur=durText(f[3],f[4]);
   return `<details class="rec"><summary><span class="d">${esc(f[0].replace(/-/g,"/"))}</span><strong>${esc(f[1])}</strong><span>${esc(f[2])}</span>
     <span class="d">${f[3]?"予約 "+esc(f[3]):""}${f[4]?"　会計 "+esc(f[4]):""}${dur?"（"+dur+"）":""}</span>${f[5]!==""?`<b class="score">${esc(f[5])}点</b>`:""}</summary>
-    <div class="recbody"><dl>${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
+    <div class="recbody"><dl>${CHEM.filter(c=>f[c[1]]||f[c[1]+1]).map(c=>`<dt>${c[0]}の薬剤</dt><dd>${esc(f[c[1]]||"")}${f[c[1]+1]?"\n放置時間："+esc(f[c[1]+1]):""}</dd>`).join("")}${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
     <dt>全体を通して</dt><dd>${f[16]?esc(f[16]):"（記入なし）"}</dd></dl>
     ${role==="me"?`<p class="state"><button type="button" class="btn line small" data-recedit="${esc(r.id)}">編集する</button><button type="button" class="btn line small" data-recdel="${esc(r.id)}">削除する</button></p>`:""}</div></details>`;
 }
 function formHtml(r){
-  const f=r?r.f:[today(),"","","","","","","","","","","","","","","",""], ms=f[2]?f[2].split("、"):[];
+  const f=r?r.f.slice():[today()];while(f.length<23)f.push("");
+  const ms=f[2]?f[2].split("、"):[];
   return `<div class="form"><h3 style="margin:0">${r?"記録を編集する":"記録を追加する"}</h3>
    <div class="grid"><div><label for="fDate">日付</label><input type="date" id="fDate" value="${esc(f[0])}"></div>
     <div><label for="fModel">モデル名</label><input type="text" id="fModel" maxlength="30" value="${esc(f[1])}"></div>
@@ -278,6 +282,9 @@ function formHtml(r){
     <div><label for="fT2">会計時間</label><input type="time" id="fT2" value="${esc(f[4])}"></div>
     <div><label for="fScore">総合点数（100点満点）</label><input type="number" id="fScore" min="0" max="100" inputmode="numeric" value="${esc(f[5])}"></div></div>
    <fieldset><legend>メニュー（複数選べます）</legend><div class="opts">${MENUS.map((m,i)=>`<label for="fMenu${i}"><input type="checkbox" id="fMenu${i}" name="fMenu" value="${m}" ${ms.includes(m)?"checked":""}>${m}</label>`).join("")}</div></fieldset>
+   ${CHEM.map(c=>`<fieldset class="chem" data-chem="${c[0]}" ${ms.includes(c[0])?"":"hidden"}><legend>${c[0]}の薬剤</legend>
+     <label for="fC${c[1]}">レシピ</label><textarea id="fC${c[1]}" maxlength="500" placeholder="${c[2]}">${esc(f[c[1]])}</textarea>
+     <label for="fC${c[1]+1}">放置時間</label><input type="text" id="fC${c[1]+1}" maxlength="100" placeholder="${c[3]}" value="${esc(f[c[1]+1])}"></fieldset>`).join("")}
    ${ITEMS.map((n,i)=>`<fieldset><legend>${n}</legend><div class="opts">${RATES.map((x,j)=>`<label for="fR${i}_${j}"><input type="radio" id="fR${i}_${j}" name="fR${i}" value="${x[0]}" ${f[6+i*2]===x[0]?"checked":""}>${x[0]} ${x[1]}</label>`).join("")}</div>
      <p class="hint">${HINTS[i]}</p>
      ${splitRef(f[7+i*2]).map((t,j)=>`<label for="fX${i}_${j}">${PARTS[j][0]}</label><textarea id="fX${i}_${j}" maxlength="300" placeholder="${PARTS[j][1]}">${esc(t)}</textarea>`).join("")}</fieldset>`).join("")}
@@ -379,6 +386,11 @@ function render(){
   renderManual(null,"view",'<p class="empty" style="margin:0 0 20px">進み具合を記録するには、自分専用のリンクから開いてください。</p>');
 }
 document.addEventListener("input",e=>{if(e.target.id==="checker")checker=e.target.value});
+document.addEventListener("change",e=>{
+  if(e.target.name!=="fMenu")return;
+  const el=document.querySelector(`.chem[data-chem="${e.target.value}"]`);
+  if(el)el.hidden=!e.target.checked;
+});
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");
   if(!b||document.body.classList.contains("busy"))return;
@@ -410,6 +422,12 @@ document.addEventListener("click",e=>{
     }
     if(!v("fAll")){toast("「全体を通して」を書いてください。");$("fAll").focus();return}
     f.push(v("fAll"));
+    for(const c of CHEM){
+      if(!menus.includes(c[0])){f.push("","");continue}
+      if(!v("fC"+c[1])){toast(c[0]+"のレシピを書いてください。");$("fC"+c[1]).focus();return}
+      if(!v("fC"+(c[1]+1))){toast(c[0]+"の放置時間を書いてください。");$("fC"+(c[1]+1)).focus();return}
+      f.push(v("fC"+c[1]),v("fC"+(c[1]+1)));
+    }
     run("saveRecord",[BOOT.me.id,{id:ui.edit==="new"?"":ui.edit,f}],l=>{recs=l;ui.edit=null;toast("保存しました。");window.scrollTo(0,0)},true);
   }
   else if(d.open){ui.aid=d.open;ui.tab="detail";render();window.scrollTo(0,0)}
