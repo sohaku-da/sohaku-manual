@@ -101,6 +101,10 @@ td b{color:var(--accent)}
 .recbody dl{margin:0}
 .recbody dt{font-weight:700;margin-top:12px;display:flex;align-items:center;gap:8px}
 .recbody dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmt{margin-top:14px;padding:10px 12px;background:var(--accent-soft);border-left:3px solid var(--accent)}
+.cmt p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmt .by{margin-left:10px}
+.cmt textarea{display:block;width:100%;min-height:72px;margin:6px 0 8px;background:#fff;border:1px solid #9a9a9a;padding:7px 10px;font:inherit;color:inherit;resize:vertical}
 .form{background:var(--surface);border:2px solid var(--ink);padding:18px 20px;display:grid;gap:16px;margin-bottom:20px}
 .form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .form label,.form legend{font-weight:700;font-size:14px;display:block;margin-bottom:4px;padding:0}
@@ -238,7 +242,7 @@ function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 let checker="";try{checker=localStorage.getItem("sohaku-checker")||""}catch(e){}
 let toastT;
 function toast(t){const el=$("toast");el.textContent=t;el.className="show";clearTimeout(toastT);toastT=setTimeout(()=>{el.className=""},4500)}
-const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],deleteRecord:["aid","id"]};
+const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],setComment:["key","aid","id","text","by"],deleteRecord:["aid","id"]};
 function run(fn,args,ok,keep){
   document.body.classList.add("busy");
   const q={fn};ARG[fn].forEach((n,i)=>{q[n]=args[i]});
@@ -267,11 +271,15 @@ function renderNav(map){
       <span class="row"><span class="name">モデル施術の記録</span><span class="count">${recsNow().length}件</span></span></button>`:"");
 }
 function recHtml(r,role){
-  const f=r.f, dur=durText(f[3],f[4]);
-  return `<details class="rec"><summary><span class="d">${esc(f[0].replace(/-/g,"/"))}</span><strong>${esc(f[1])}</strong><span>${esc(f[2])}</span>
-    <span class="d">${f[3]?"予約 "+esc(f[3]):""}${f[4]?"　会計 "+esc(f[4]):""}${dur?"（"+dur+"）":""}</span>${f[5]!==""?`<b class="score">${esc(f[5])}点</b>`:""}</summary>
+  const f=r.f, dur=durText(f[3],f[4]), cm=r.c||["","",""];
+  return `<details class="rec" ${ui.openRec===r.id?"open":""}><summary><span class="d">${esc(f[0].replace(/-/g,"/"))}</span><strong>${esc(f[1])}</strong><span>${esc(f[2])}</span>
+    <span class="d">${f[3]?"予約 "+esc(f[3]):""}${f[4]?"　会計 "+esc(f[4]):""}${dur?"（"+dur+"）":""}</span>${cm[0]?'<span class="badge g">コメントあり</span>':""}${f[5]!==""?`<b class="score">${esc(f[5])}点</b>`:""}</summary>
     <div class="recbody"><dl>${CHEM.filter(c=>f[c[1]]||f[c[1]+1]).map(c=>`<dt>${c[0]}の薬剤</dt><dd>${esc(f[c[1]]||"")}${f[c[1]+1]?"\n放置時間："+esc(f[c[1]+1]):""}</dd>`).join("")}${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
     <dt>全体を通して</dt><dd>${f[16]?esc(f[16]):"（記入なし）"}</dd></dl>
+    ${cm[0]&&role!=="check"?`<div class="cmt"><b>先輩・店長から</b><span class="by">${esc(cm[2])}${cm[1]?"　"+esc(cm[1]):""}</span><p>${esc(cm[0])}</p></div>`:""}
+    ${role==="check"?`<div class="cmt"><label for="cm_${esc(r.id)}"><b>コメントを書く</b></label>${cm[0]?`<span class="by">${esc(cm[2])}${cm[1]?"　"+esc(cm[1]):""}</span>`:""}
+      <textarea id="cm_${esc(r.id)}" maxlength="1000" placeholder="よかった点と、次のモデルで意識してほしいことを書く">${esc(cm[0])}</textarea>
+      <button type="button" class="btn small" data-cmt="${esc(r.id)}">コメントを保存する</button></div>`:""}
     ${role==="me"?`<p class="state"><button type="button" class="btn line small" data-recedit="${esc(r.id)}">編集する</button><button type="button" class="btn line small" data-recdel="${esc(r.id)}">削除する</button></p>`:""}</div></details>`;
 }
 function formHtml(r){
@@ -355,7 +363,7 @@ function renderDetail(){
   const a=person(ui.aid);
   if(!a){ui.tab="list";return renderList()}
   const head=`<p style="margin:0 0 12px"><button type="button" class="btn line small" data-tab="list">一覧にもどる</button></p>
-   <div class="field"><strong>${esc(a.name)} さん（${esc(a.shop)}）</strong><label for="checker">合格を付ける人の名前</label><input type="text" id="checker" maxlength="20" value="${esc(checker)}" placeholder="例：対馬"></div>`;
+   <div class="field"><strong>${esc(a.name)} さん（${esc(a.shop)}）</strong><label for="checker">合格・コメントを付ける人の名前</label><input type="text" id="checker" maxlength="20" value="${esc(checker)}" placeholder="例：対馬"></div>`;
   renderManual(all[a.id]||{},"check",head);
 }
 function renderMembers(){
@@ -406,6 +414,13 @@ document.addEventListener("click",e=>{
   else if(d.recdel){
     if(d.armed){run("deleteRecord",[BOOT.me.id,d.recdel],l=>{recs=l;toast("削除しました。")})}
     else{d.armed="1";b.textContent="もう一度押すと削除します";b.classList.add("red");b.classList.remove("line")}
+  }
+  else if(d.cmt){
+    const aid=ui.aid, text=$("cm_"+d.cmt).value.trim(), n=checker.trim();
+    if(text&&!n){toast("上の「合格・コメントを付ける人の名前」を入れてください。");const c=$("checker");if(c)c.focus();return}
+    if(n){try{localStorage.setItem("sohaku-checker",n)}catch(err){}}
+    ui.openRec=d.cmt;
+    run("setComment",[BOOT.key,aid,d.cmt,text,n],l=>{allRecs[aid]=l;toast(text?"コメントを保存しました。":"コメントを消しました。")},true);
   }
   else if(b.id==="recSave"){
     const v=id=>$(id).value.trim();
