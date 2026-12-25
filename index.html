@@ -35,6 +35,7 @@ nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column
 nav button{background:none;border:0;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;border-left:3px solid transparent}
 nav button:hover{background:#dededb}
 nav button[aria-current="true"]{background:var(--surface);border-left-color:var(--ink)}
+.navm{margin-top:10px;border-top:1px solid var(--line)}
 nav .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 nav .name{font-weight:700}
 nav .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -119,6 +120,7 @@ h3.sec{font-size:15px;margin:28px 0 10px;letter-spacing:.04em}
   nav{position:static;flex-direction:row;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
   nav button{flex:0 0 auto;min-width:108px;border-left:0;border-bottom:3px solid transparent}
   nav button[aria-current="true"]{border-bottom-color:var(--ink)}
+  nav .navm{margin-top:0;border-top:0}
   h2{font-size:23px}
   ol.steps>li{grid-template-columns:52px minmax(0,1fr)}
   .num b{font-size:20px}
@@ -261,7 +263,7 @@ function renderNav(map){
     return `<button type="button" data-cat="${c.id}" aria-current="${c.id===ui.cat}">
       <span class="row"><span class="name">${c.name}</span><span class="count">${map?"合格 "+s.g+" / "+s.t:s.t+" Step"}</span></span>
       ${map?`<span class="bar"><i class="g" style="width:${s.g/s.t*100}%"></i><i class="p" style="width:${s.p/s.t*100}%"></i></span>`:""}</button>`;
-  }).join("")+(map?`<button type="button" data-cat="models" aria-current="${ui.cat==="models"}" style="margin-top:10px;border-top:1px solid var(--line)">
+  }).join("")+(map?`<button type="button" data-cat="models" aria-current="${ui.cat==="models"}" class="navm">
       <span class="row"><span class="name">モデル施術の記録</span><span class="count">${recsNow().length}件</span></span></button>`:"");
 }
 function recHtml(r,role){
@@ -318,7 +320,7 @@ function stepsHtml(c,map,role){
   return '<ol class="steps">'+c.steps.map((s,n)=>{
     const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r,c.w||"練習済み");
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
-      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}
+      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}${s.m&&list?`<p style="margin:0 0 12px"><button type="button" class="btn line small" data-cat="models">${role==="me"?"モデル施術の記録を書く":"モデル施術の記録を見る"}</button></p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       <p class="crit"><b>合格の目安</b>${esc(s.c)}</p>
       ${st?`<div class="state">${st}</div>`:""}</div></li>`;
@@ -383,7 +385,7 @@ function render(){
     if(ui.tab==="members")return renderMembers();
     return renderManual(null,"view");
   }
-  renderManual(null,"view",'<p class="empty" style="margin:0 0 20px">進み具合を記録するには、自分専用のリンクから開いてください。</p>');
+  renderManual(null,"view",'<p class="empty" style="margin:0 0 20px">'+(BOOT.invalid?"このリンクは使えなくなっています。先輩・店長に新しいリンクを確認してください。マニュアルはこのまま読めます。":"進み具合を記録するには、自分専用のリンクから開いてください。")+"</p>");
 }
 document.addEventListener("input",e=>{if(e.target.id==="checker")checker=e.target.value});
 document.addEventListener("change",e=>{
@@ -395,6 +397,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");
   if(!b||document.body.classList.contains("busy"))return;
   const d=b.dataset;
+  if(ui.edit&&(d.tab||d.cat)){toast("入力中の記録があります。「保存する」か「やめる」を押してから移動してください。");return}
   if(d.tab){ui.tab=d.tab;render();window.scrollTo(0,0)}
   else if(d.cat){ui.cat=d.cat;ui.edit=null;render()}
   else if(b.id==="recNew"){ui.edit="new";render()}
@@ -467,7 +470,7 @@ render();
   const main=$("main");
   const load=()=>{
     main.innerHTML='<p class="empty">読み込んでいます…</p>';
-    api({fn:"boot",k:k||"",a:a||""}).then(b=>{b.base=base;start(b)},()=>{
+    api({fn:"boot",k:k||"",a:a||""}).then(b=>{b.base=base;if(b.mode==="view")b.invalid=true;start(b)},()=>{
       main.innerHTML='<p class="empty">読み込めませんでした。通信を確認して、もう一度お試しください。</p><p style="margin-top:12px"><button type="button" class="btn" id="retry">もう一度読み込む</button></p>';
       $("retry").onclick=load;
     });
