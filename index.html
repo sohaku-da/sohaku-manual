@@ -187,7 +187,7 @@ const MANUAL = [
   {k:"06",t:"和装・式典のヘア", g:"成人式・卒業式・結婚式参列のスタイルに対応できる。", i:["着物・振袖に合うシルエット","かんざし・髪飾りの位置","面を整えるスタイルの作り方","着付け・メイクとの時間配分"], c:"衣装に合ったスタイルを、決めた時間内に仕上げられる。"},
   {k:"07",t:"モデル実践", g:"希望の聞き取りから仕上げまで一人で行える。", i:["写真からイメージを読み取り、できる形を提案","施術時間の管理","崩れたときの直し方を伝える","仕上がりの写真を残す"], c:"予約時間内に、希望の写真に近い仕上がりになっている。"}
  ]},
- {id:"service", name:"接客", lead:"伸びる人とそうでない人のいちばんの差はカウンセリング。来店からお見送りまで、また来たいと思っていただく接客を身につけます。", steps:[
+ {id:"service", name:"接客", w:"習得完了", lead:"伸びる人とそうでない人のいちばんの差はカウンセリング。来店からお見送りまで、また来たいと思っていただく接客を身につけます。", steps:[
   {k:"01",t:"お出迎えとご案内", g:"第一印象で安心していただける。", i:["笑顔とあいさつ、お名前の確認","お荷物・上着のお預かり","席へのご案内とクロス・タオルのつけ方","お待たせするときのひと言"], c:"ロールプレイで、来店から着席までよどみなく案内できる。"},
   {k:"02",t:"カウンセリング", g:"悩みの本質にたどり着き、納得していただける提案ができる。", i:["「なぜ？」を適切な方向に重ねて、悩みの本質を探る","提案は「はい／いいえ」で答えられる質問で進める","気品のある言葉づかい（タメ口は使わなくてよい）","予約状況にかかわらず、かける時間と質を変えない"], c:"お客様役が「わかってもらえた」と感じ、仕上がりのイメージを共有できている。"},
   {k:"03",t:"施術中の接客", g:"心地よく過ごしていただける。", i:["工程ごとの声かけ（これから行うこと・かかる時間）","会話の量をお客様に合わせる","シャンプー時の湯温・力加減の確認","ドリンク・雑誌・ひざ掛けへの気配り"], c:"お客様を一人で待たせる時間に、必ずひと言そえている。"},
@@ -302,21 +302,21 @@ function modelsHtml(role){
   }
   return h+(list.length?list.map(r=>recHtml(r,role)).join(""):'<p class="empty">まだ記録がありません。</p>');
 }
-function stateHtml(role,key,r){
+function stateHtml(role,key,r,w){
   if(role==="me"){
     if(r.g)return `<span class="badge g">合格</span><span class="by">${esc(r.at)}${r.by?"　"+esc(r.by):""}</span>`;
-    return (r.p?'<span class="badge w">合格待ち</span>':"")+`<button type="button" class="btn ${r.p?"line small":""}" data-prac="${key}">${r.p?"練習済みを取り消す":"練習済みにする"}</button>`;
+    return (r.p?'<span class="badge w">合格待ち</span>':"")+`<button type="button" class="btn ${r.p?"line small":""}" data-prac="${key}">${r.p?w+"を取り消す":w+"にする"}</button>`;
   }
   if(role==="check"){
     if(r.g)return `<span class="badge g">合格</span><span class="by">${esc(r.at)}${r.by?"　"+esc(r.by):""}</span><button type="button" class="btn line small" data-pass="${key}">合格を取り消す</button>`;
-    return `<span class="badge ${r.p?"":"w"}">${r.p?"本人：練習済み":"本人：まだ"}</span><button type="button" class="btn red" data-pass="${key}">合格にする</button>`;
+    return `<span class="badge ${r.p?"":"w"}">${r.p?"本人："+w:"本人：まだ"}</span><button type="button" class="btn red" data-pass="${key}">合格にする</button>`;
   }
   return "";
 }
 function stepsHtml(c,map,role){
   const list=recsNow();
   return '<ol class="steps">'+c.steps.map((s,n)=>{
-    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r);
+    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r,c.w||"練習済み");
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
       <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
@@ -324,14 +324,14 @@ function stepsHtml(c,map,role){
       ${st?`<div class="state">${st}</div>`:""}</div></li>`;
   }).join("")+"</ol>";
 }
-const LEGEND='<p class="legend"><span class="lg">合格（先輩・店長が付ける）</span><span class="lp">練習済み（本人が付ける）</span><span>まだ</span></p>';
+const legend=w=>`<p class="legend"><span class="lg">合格（先輩・店長が付ける）</span><span class="lp">${w}（本人が付ける）</span><span>まだ</span></p>`;
 function renderManual(map,role,head){
   $("wrap").className="wrap";
   if(ui.cat==="models"&&!map)ui.cat=MANUAL[0].id;
   renderNav(map);
   if(ui.cat==="models"){$("main").innerHTML=(head||"")+modelsHtml(role);return}
   const c=MANUAL.find(x=>x.id===ui.cat);
-  $("main").innerHTML=(head||"")+`<h2>${c.name}</h2><p class="lead">${esc(c.lead)}</p>`+(map?LEGEND:"")+stepsHtml(c,map,role);
+  $("main").innerHTML=(head||"")+`<h2>${c.name}</h2><p class="lead">${esc(c.lead)}</p>`+(map?legend(c.w||"練習済み"):"")+stepsHtml(c,map,role);
 }
 function renderList(){
   $("wrap").className="wrap single";$("nav").innerHTML="";
