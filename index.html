@@ -122,6 +122,7 @@ td b{color:var(--accent)}
 .form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .form label,.form legend{font-weight:700;font-size:14px;display:block;margin-bottom:4px;padding:0}
 .form input[type=text],.form input[type=date],.form input[type=time],.form input[type=number],.form textarea{width:100%;background:#fff;border:1px solid #9a9a9a;padding:7px 10px;font:inherit;color:inherit}
+.scoreout{display:block;font-size:22px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.6}
 .form textarea{min-height:56px;resize:vertical;display:block;margin-bottom:10px}
 .form .hint{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;min-width:0}
@@ -237,7 +238,9 @@ let recs=mode==="me"?(BOOT.records||[]):[], allRecs=(mode==="check"&&BOOT.record
 const MENUS=["カット（レディース）","カット（メンズ）","カラー","パーマ","ストレート","その他"];
 const NEED=[["カット（レディース）",40],["カット（メンズ）",40],["カラー",30],["パーマ",20],["ストレート",20]];
 const ITEMS=["カウンセリング","技術","接客","時間管理","仕上げ"];
-const RATES=[["◎","よくできた"],["○","できた"],["△","課題あり"]];
+const RATES=[["◎","よくできた",20],["○","できた",10],["△","課題あり",0]];
+const PTS={};RATES.forEach(x=>{PTS[x[0]]=x[2]});
+function scoreNow(){let t=0,n=0;ITEMS.forEach((x,i)=>{const r=document.querySelector(`input[name="fR${i}"]:checked`);if(r){t+=PTS[r.value]||0;n++}});return n===ITEMS.length?t+"点":t+"点（"+n+" / "+ITEMS.length+" 項目を選択）"}
 const HINTS=["悩みの本質は何だったか。「なぜ？」を重ねて聞けたか。提案に料金と時間を添えたか。",
  "狙った仕上がりとの差はどこか。迷った工程、やり直した工程はどこか。",
  "お客様を一人で待たせたときに声をかけたか。次回の時期と内容を伝えたか。",
@@ -368,13 +371,14 @@ function formHtml(r){
     <div><label for="fModel">モデル名</label><input type="text" id="fModel" maxlength="30" value="${esc(f[1])}"></div>
     <div><label for="fT1">予約時間</label><input type="time" id="fT1" value="${esc(f[3])}"></div>
     <div><label for="fT2">会計時間</label><input type="time" id="fT2" value="${esc(f[4])}"></div>
-    <div><label for="fScore">総合点数（100点満点）</label><input type="number" id="fScore" min="0" max="100" inputmode="numeric" value="${esc(f[5])}"></div></div>
+    <div><label for="fScoreOut">総合点数（自動計算）</label><output id="fScoreOut" class="scoreout">${ITEMS.reduce((t,x,i)=>t+(PTS[f[6+i*2]]||0),0)}点</output></div></div>
+   <p class="hint" style="margin:0">総合点数は、下の5項目の合計です。◎は20点、○は10点、△は0点で、100点満点です。</p>
    <fieldset><legend>メニュー（複数選べます）</legend><div class="opts">${MENUS.map((m,i)=>`<label for="fMenu${i}"><input type="checkbox" id="fMenu${i}" name="fMenu" value="${m}" ${ms.includes(m)?"checked":""}>${m}</label>`).join("")}</div></fieldset>
    ${CHEM.map(c=>`<fieldset class="chem" data-chem="${c[0]}" ${ms.includes(c[0])?"":"hidden"}><legend>${c[0]}の薬剤</legend>
      <label for="fC${c[1]}">レシピ</label><textarea id="fC${c[1]}" maxlength="500" placeholder="${c[2]}">${esc(f[c[1]])}</textarea>
      <label for="fC${c[1]+1}">放置時間</label><input type="text" id="fC${c[1]+1}" maxlength="100" placeholder="${c[3]}" value="${esc(f[c[1]+1])}"></fieldset>`).join("")}
    ${GROUPS.map(g=>`<fieldset><legend>${g[0]}の写真（4枚とも必須）</legend><div class="shots">${SHOTS.map((s,j)=>{const k=g[1]+j;return `<div class="shot"><label for="fP${k}">${s}</label><div class="shotbox" id="fPb${k}">${draft.p[k]?"登録済み":"まだ選んでいません"}</div><input type="file" id="fP${k}" accept="image/*" data-shot="${k}"></div>`}).join("")}</div></fieldset>`).join("")}
-   ${ITEMS.map((n,i)=>`<fieldset><legend>${n}</legend><div class="opts">${RATES.map((x,j)=>`<label for="fR${i}_${j}"><input type="radio" id="fR${i}_${j}" name="fR${i}" value="${x[0]}" ${f[6+i*2]===x[0]?"checked":""}>${x[0]} ${x[1]}</label>`).join("")}</div>
+   ${ITEMS.map((n,i)=>`<fieldset><legend>${n}</legend><div class="opts">${RATES.map((x,j)=>`<label for="fR${i}_${j}"><input type="radio" id="fR${i}_${j}" name="fR${i}" value="${x[0]}" ${f[6+i*2]===x[0]?"checked":""}>${x[0]} ${x[1]}（${x[2]}点）</label>`).join("")}</div>
      <p class="hint">${HINTS[i]}</p>
      ${splitRef(f[7+i*2]).map((t,j)=>`<label for="fX${i}_${j}">${PARTS[j][0]}</label><textarea id="fX${i}_${j}" maxlength="300" placeholder="${PARTS[j][1]}">${esc(t)}</textarea>`).join("")}</fieldset>`).join("")}
    <fieldset><legend>全体を通して</legend><p class="hint">今日いちばんの学びと、次のモデルで必ずやることを1つ書きます。</p><textarea id="fAll" maxlength="1000" aria-label="全体を通しての反省">${esc(f[16])}</textarea></fieldset>
@@ -487,6 +491,7 @@ document.addEventListener("input",e=>{if(e.target.id==="checker")checker=e.targe
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.shot!==undefined){if(t.files&&t.files[0])pickShot(+t.dataset.shot,t.files[0]);return}
+  if(t.name&&/^fR\d$/.test(t.name)){const o=$("fScoreOut");if(o)o.textContent=scoreNow();return}
   if(t.name!=="fMenu")return;
   const el=document.querySelector(`.chem[data-chem="${t.value}"]`);
   if(el)el.hidden=!t.checked;
@@ -525,16 +530,17 @@ document.addEventListener("click",e=>{
     if(ag>limitNow()){toast("施術日から"+LIMIT+"日を過ぎた記録は提出できません。");$("fDate").focus();return}
     if(!v("fModel")){toast("モデル名を入れてください。");$("fModel").focus();return}
     if(!menus.length){toast("メニューを1つ以上選んでください。");$("fMenu0").focus();return}
-    const sc=v("fScore");
-    if(sc!==""&&!(+sc>=0&&+sc<=100)){toast("総合点数は0〜100で入れてください。");$("fScore").focus();return}
-    const f=[v("fDate"),v("fModel"),menus.join("、"),v("fT1"),v("fT2"),sc];
+    const f=[v("fDate"),v("fModel"),menus.join("、"),v("fT1"),v("fT2"),""];
+    let total=0;
     for(let i=0;i<ITEMS.length;i++){
       const r=document.querySelector(`input[name="fR${i}"]:checked`), parts=[0,1,2].map(j=>v("fX"+i+"_"+j));
       if(!r){toast(ITEMS[i]+"の ◎ ○ △ を選んでください。");$("fR"+i+"_0").focus();return}
       if(r.value==="△"&&!parts[1]){toast(ITEMS[i]+"が△のときは、課題と原因を書いてください。");$("fX"+i+"_1").focus();return}
       if(r.value!=="◎"&&!parts[2]){toast(ITEMS[i]+"の「次回やること」を書いてください。");$("fX"+i+"_2").focus();return}
       f.push(r.value,joinRef(parts));
+      total+=PTS[r.value]||0;
     }
+    f[5]=String(total);
     if(!v("fAll")){toast("「全体を通して」を書いてください。");$("fAll").focus();return}
     f.push(v("fAll"));
     for(const c of CHEM){
