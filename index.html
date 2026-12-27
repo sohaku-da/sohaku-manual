@@ -101,6 +101,19 @@ td b{color:var(--accent)}
 .recbody dl{margin:0}
 .recbody dt{font-weight:700;margin-top:12px;display:flex;align-items:center;gap:8px}
 .recbody dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.shotbox{aspect-ratio:3/4;background:#f2f2f0;border:1px dashed #9a9a9a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--muted);overflow:hidden;text-align:center;margin-bottom:6px;padding:2px}
+.shotbox img{width:100%;flex:1;min-height:0;object-fit:cover}
+.shot input[type=file]{width:100%;font-size:12px}
+.phs{display:grid;gap:12px;margin-top:12px}
+.phs figure{margin:0}
+.phs figcaption{font-size:12px;color:var(--muted);text-align:center}
+.phs .shots{margin-top:4px}
+.ph{aspect-ratio:3/4;background:#f2f2f0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);overflow:hidden;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ph.big{position:fixed;inset:0;z-index:20;aspect-ratio:auto;background:rgba(0,0,0,.88)}
+.ph.big img{width:auto;height:auto;max-width:96vw;max-height:96vh;object-fit:contain;cursor:zoom-out}
+@media (max-width:760px){.form .shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cmt{margin-top:14px;padding:10px 12px;background:var(--accent-soft);border-left:3px solid var(--accent)}
 .cmt p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmt .by{margin-left:10px}
@@ -239,6 +252,56 @@ function durText(a,b){
   return (d>=60?Math.floor(d/60)+"時間":"")+(d%60?d%60+"分":"");
 }
 const LIMIT=2;
+const SHOTS=["前","右","左","後"], GROUPS=[["ビフォー",0],["アフター",4]];
+let draft={p:Array(8).fill(""),busy:0};
+const photoCache={};
+function lateOk(){return mode==="me"&&!!BOOT.me.late&&BOOT.me.late>=today()}
+function limitNow(){return lateOk()?3650:LIMIT}
+function mdText(d){return d.slice(5).replace("-","/")}
+function newDraft(r){const p=(r&&r.p?r.p:[]).slice(0,8);while(p.length<8)p.push("");draft={p,busy:0}}
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(), u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const s=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement("canvas");
+      c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",0.75));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("image"))};
+    img.src=u;
+  });
+}
+async function pickShot(k,file){
+  const d=draft, box=$("fPb"+k);
+  d.p[k]="";d.busy++;
+  box.textContent="送信中…";
+  try{
+    const url=await shrink(file);
+    const im=document.createElement("img"), st=document.createElement("span");
+    im.src=url;im.alt="";st.textContent="送信中…";
+    box.textContent="";box.append(im,st);
+    const id=await api({fn:"uploadPhoto",aid:BOOT.me.id,data:url.slice(url.indexOf(",")+1)});
+    d.p[k]=id;st.textContent="送信できました";
+  }catch(err){
+    box.textContent="送れませんでした。もう一度選んでください。";
+  }
+  d.busy--;
+}
+async function loadPhotos(det){
+  const aid=mode==="me"?BOOT.me.id:ui.aid;
+  for(const el of det.querySelectorAll(".ph[data-ph]")){
+    if(el.dataset.done)continue;
+    el.dataset.done="1";
+    const parts=el.dataset.ph.split(":"), rec=(recsNow()||[]).find(r=>r.id===parts[0]), fid=rec&&rec.p&&rec.p[+parts[1]];
+    if(!fid)continue;
+    try{
+      if(!photoCache[fid])photoCache[fid]="data:image/jpeg;base64,"+await api({fn:"getPhoto",aid,id:parts[0],i:+parts[1]});
+      const im=document.createElement("img");im.src=photoCache[fid];im.alt="";
+      el.textContent="";el.append(im);
+    }catch(err){el.textContent="読み込めませんでした";delete el.dataset.done}
+  }
+}
 function age(d){
   if(!/^\d{4}-\d\d-\d\d$/.test(d))return NaN;
   return Math.round((new Date(today()+"T00:00:00")-new Date(d+"T00:00:00"))/86400000);
@@ -248,7 +311,7 @@ function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 let checker="";try{checker=localStorage.getItem("sohaku-checker")||""}catch(e){}
 let toastT;
 function toast(t){const el=$("toast");el.textContent=t;el.className="show";clearTimeout(toastT);toastT=setTimeout(()=>{el.className=""},4500)}
-const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],setComment:["key","aid","id","text","by"],deleteRecord:["aid","id"]};
+const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],setComment:["key","aid","id","text","by"],setLate:["key","aid","on"],deleteRecord:["aid","id"]};
 function run(fn,args,ok,keep){
   document.body.classList.add("busy");
   const q={fn};ARG[fn].forEach((n,i)=>{q[n]=args[i]});
@@ -280,19 +343,19 @@ function recHtml(r,role){
   const f=r.f, dur=durText(f[3],f[4]), cm=r.c||["","",""];
   return `<details class="rec" ${ui.openRec===r.id?"open":""}><summary><span class="d">${esc(f[0].replace(/-/g,"/"))}</span><strong>${esc(f[1])}</strong><span>${esc(f[2])}</span>
     <span class="d">${f[3]?"予約 "+esc(f[3]):""}${f[4]?"　会計 "+esc(f[4]):""}${dur?"（"+dur+"）":""}</span>${cm[0]?'<span class="badge g">コメントあり</span>':""}${f[5]!==""?`<b class="score">${esc(f[5])}点</b>`:""}</summary>
-    <div class="recbody"><dl>${CHEM.filter(c=>f[c[1]]||f[c[1]+1]).map(c=>`<dt>${c[0]}の薬剤</dt><dd>${esc(f[c[1]]||"")}${f[c[1]+1]?"\n放置時間："+esc(f[c[1]+1]):""}</dd>`).join("")}${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
+    <div class="recbody">${(r.p||[]).some(x=>x)?`<div class="phs">${GROUPS.map(g=>`<div><b>${g[0]}</b><div class="shots">${SHOTS.map((s,j)=>`<figure><div class="ph" data-ph="${esc(r.id)}:${g[1]+j}">${(r.p||[])[g[1]+j]?"読み込み中…":"なし"}</div><figcaption>${s}</figcaption></figure>`).join("")}</div></div>`).join("")}</div>`:'<p class="by" style="margin:10px 0 0">写真はありません。</p>'}<dl>${CHEM.filter(c=>f[c[1]]||f[c[1]+1]).map(c=>`<dt>${c[0]}の薬剤</dt><dd>${esc(f[c[1]]||"")}${f[c[1]+1]?"\n放置時間："+esc(f[c[1]+1]):""}</dd>`).join("")}${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
     <dt>全体を通して</dt><dd>${f[16]?esc(f[16]):"（記入なし）"}</dd></dl>
     ${cm[0]&&role!=="check"?`<div class="cmt"><b>先輩・店長から</b><span class="by">${esc(cm[2])}${cm[1]?"　"+esc(cm[1]):""}</span><p>${esc(cm[0])}</p></div>`:""}
     ${role==="check"?`<div class="cmt"><label for="cm_${esc(r.id)}"><b>コメントを書く</b></label>${cm[0]?`<span class="by">${esc(cm[2])}${cm[1]?"　"+esc(cm[1]):""}</span>`:""}
       <textarea id="cm_${esc(r.id)}" maxlength="1000" placeholder="よかった点と、次のモデルで意識してほしいことを書く">${esc(cm[0])}</textarea>
       <button type="button" class="btn small" data-cmt="${esc(r.id)}">コメントを保存する</button></div>`:""}
-    ${role==="me"?`<p class="state">${age(f[0])>LIMIT?`<span class="by">施術日から${LIMIT}日を過ぎたため、編集できません。</span>`:`<button type="button" class="btn line small" data-recedit="${esc(r.id)}">編集する</button>`}<button type="button" class="btn line small" data-recdel="${esc(r.id)}">削除する</button></p>`:""}</div></details>`;
+    ${role==="me"?`<p class="state">${age(f[0])>limitNow()?`<span class="by">施術日から${LIMIT}日を過ぎたため、編集できません。</span>`:`<button type="button" class="btn line small" data-recedit="${esc(r.id)}">編集する</button>`}<button type="button" class="btn line small" data-recdel="${esc(r.id)}">削除する</button></p>`:""}</div></details>`;
 }
 function formHtml(r){
   const f=r?r.f.slice():[today()];while(f.length<23)f.push("");
   const ms=f[2]?f[2].split("、"):[];
   return `<div class="form"><h3 style="margin:0">${r?"記録を編集する":"記録を追加する"}</h3>
-   <div class="grid"><div><label for="fDate">日付</label><input type="date" id="fDate" min="${dayBefore(LIMIT)}" max="${today()}" value="${esc(f[0])}"></div>
+   <div class="grid"><div><label for="fDate">日付</label><input type="date" id="fDate" ${lateOk()?"":`min="${dayBefore(LIMIT)}"`} max="${today()}" value="${esc(f[0])}"></div>
     <div><label for="fModel">モデル名</label><input type="text" id="fModel" maxlength="30" value="${esc(f[1])}"></div>
     <div><label for="fT1">予約時間</label><input type="time" id="fT1" value="${esc(f[3])}"></div>
     <div><label for="fT2">会計時間</label><input type="time" id="fT2" value="${esc(f[4])}"></div>
@@ -301,6 +364,7 @@ function formHtml(r){
    ${CHEM.map(c=>`<fieldset class="chem" data-chem="${c[0]}" ${ms.includes(c[0])?"":"hidden"}><legend>${c[0]}の薬剤</legend>
      <label for="fC${c[1]}">レシピ</label><textarea id="fC${c[1]}" maxlength="500" placeholder="${c[2]}">${esc(f[c[1]])}</textarea>
      <label for="fC${c[1]+1}">放置時間</label><input type="text" id="fC${c[1]+1}" maxlength="100" placeholder="${c[3]}" value="${esc(f[c[1]+1])}"></fieldset>`).join("")}
+   ${GROUPS.map(g=>`<fieldset><legend>${g[0]}の写真（4枚とも必須）</legend><div class="shots">${SHOTS.map((s,j)=>{const k=g[1]+j;return `<div class="shot"><label for="fP${k}">${s}</label><div class="shotbox" id="fPb${k}">${draft.p[k]?"登録済み":"まだ選んでいません"}</div><input type="file" id="fP${k}" accept="image/*" data-shot="${k}"></div>`}).join("")}</div></fieldset>`).join("")}
    ${ITEMS.map((n,i)=>`<fieldset><legend>${n}</legend><div class="opts">${RATES.map((x,j)=>`<label for="fR${i}_${j}"><input type="radio" id="fR${i}_${j}" name="fR${i}" value="${x[0]}" ${f[6+i*2]===x[0]?"checked":""}>${x[0]} ${x[1]}</label>`).join("")}</div>
      <p class="hint">${HINTS[i]}</p>
      ${splitRef(f[7+i*2]).map((t,j)=>`<label for="fX${i}_${j}">${PARTS[j][0]}</label><textarea id="fX${i}_${j}" maxlength="300" placeholder="${PARTS[j][1]}">${esc(t)}</textarea>`).join("")}</fieldset>`).join("")}
@@ -312,7 +376,12 @@ function modelsHtml(role){
   const list=recsNow().slice().sort((a,b)=>a.f[0]<b.f[0]?1:a.f[0]>b.f[0]?-1:0);
   let h=`<h2>モデル施術の記録</h2><p class="lead">${role==="me"?"モデルを担当したら、その日のうちに記録と反省を残します。提出できるのは施術日から"+LIMIT+"日後までで、それを過ぎると提出も編集もできません。メニューごとの人数は自動で数えます。":"本人が残した記録と反省です。押すと内容が開きます。"}</p>
    <div class="need">${NEED.map(n=>{const c=countMenu(list,n[0]);return `<div><span>${n[0]}</span><strong>${c}</strong> / ${n[1]}人<span class="bar"><i class="g" style="width:${Math.min(100,c/n[1]*100)}%"></i></span></div>`}).join("")}</div>`;
+  if(role==="check"){
+    const a=person(ui.aid), on=!!(a&&a.late&&a.late>=today());
+    h+=`<div class="field"><span>${on?"<strong>特別受付中</strong>（"+esc(mdText(a.late))+"まで）。期限を過ぎた施術の記録も提出できます。":"提出期限（施術日から"+LIMIT+"日）を過ぎた分を、特別に受け付けられます。"}</span><button type="button" class="btn ${on?"line":""} small" data-late="${on?0:1}">${on?"特別受付をやめる":"明日まで特別に受け付ける"}</button></div>`;
+  }
   if(role==="me"){
+    if(lateOk())h+=`<p class="cmt" style="margin:0 0 16px"><b>特別受付中です</b>（${esc(mdText(BOOT.me.late))}まで）。期限を過ぎた施術の記録も提出・編集できます。</p>`;
     const cur=ui.edit&&ui.edit!=="new"?list.find(r=>r.id===ui.edit):null;
     h+=ui.edit?formHtml(cur):'<p style="margin:0 0 16px"><button type="button" class="btn red" id="recNew">記録を追加する</button></p>';
   }
@@ -390,6 +459,10 @@ function renderMembers(){
   <p class="note" style="margin:0">マニュアルだけが見られます。進み具合は記録されません。</p></li></ul>`;
 }
 function render(){
+  render0();
+  document.querySelectorAll("details.rec[open]").forEach(loadPhotos);
+}
+function render0(){
   $("who").textContent=mode==="me"?BOOT.me.name+" さん":mode==="check"?"先輩・店長用":"閲覧のみ";
   renderTabs();
   if(mode==="me")return renderManual(mine,"me");
@@ -403,20 +476,26 @@ function render(){
 }
 document.addEventListener("input",e=>{if(e.target.id==="checker")checker=e.target.value});
 document.addEventListener("change",e=>{
-  if(e.target.name!=="fMenu")return;
-  const el=document.querySelector(`.chem[data-chem="${e.target.value}"]`);
-  if(el)el.hidden=!e.target.checked;
+  const t=e.target;
+  if(t.dataset&&t.dataset.shot!==undefined){if(t.files&&t.files[0])pickShot(+t.dataset.shot,t.files[0]);return}
+  if(t.name!=="fMenu")return;
+  const el=document.querySelector(`.chem[data-chem="${t.value}"]`);
+  if(el)el.hidden=!t.checked;
 });
+document.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classList.contains("rec")&&t.open)loadPhotos(t)},true);
 document.addEventListener("click",e=>{
+  const ph=e.target.closest(".ph");
+  if(ph&&ph.querySelector("img")){ph.classList.toggle("big");return}
   const b=e.target.closest("button");
   if(!b||document.body.classList.contains("busy"))return;
   const d=b.dataset;
   if(ui.edit&&(d.tab||d.cat)){toast("入力中の記録があります。「保存する」か「やめる」を押してから移動してください。");return}
   if(d.tab){ui.tab=d.tab;render();window.scrollTo(0,0)}
   else if(d.cat){ui.cat=d.cat;ui.edit=null;render()}
-  else if(b.id==="recNew"){ui.edit="new";render()}
+  else if(b.id==="recNew"){newDraft(null);ui.edit="new";render()}
   else if(b.id==="recCancel"){ui.edit=null;render()}
-  else if(d.recedit){ui.edit=d.recedit;render();window.scrollTo(0,0)}
+  else if(d.recedit){newDraft(recs.find(r=>r.id===d.recedit));ui.edit=d.recedit;render();window.scrollTo(0,0)}
+  else if(d.late!==undefined){const aid=ui.aid;run("setLate",[BOOT.key,aid,d.late==="1"],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
   else if(d.recdel){
     if(d.armed){run("deleteRecord",[BOOT.me.id,d.recdel],l=>{recs=l;toast("削除しました。")})}
     else{d.armed="1";b.textContent="もう一度押すと削除します";b.classList.add("red");b.classList.remove("line")}
@@ -434,7 +513,7 @@ document.addEventListener("click",e=>{
     if(!v("fDate")){toast("日付を入れてください。");$("fDate").focus();return}
     const ag=age(v("fDate"));
     if(!(ag>=0)){toast("今日より先の日付は入れられません。");$("fDate").focus();return}
-    if(ag>LIMIT){toast("施術日から"+LIMIT+"日を過ぎた記録は提出できません。");$("fDate").focus();return}
+    if(ag>limitNow()){toast("施術日から"+LIMIT+"日を過ぎた記録は提出できません。");$("fDate").focus();return}
     if(!v("fModel")){toast("モデル名を入れてください。");$("fModel").focus();return}
     if(!menus.length){toast("メニューを1つ以上選んでください。");$("fMenu0").focus();return}
     const sc=v("fScore");
@@ -455,7 +534,10 @@ document.addEventListener("click",e=>{
       if(!v("fC"+(c[1]+1))){toast(c[0]+"の放置時間を書いてください。");$("fC"+(c[1]+1)).focus();return}
       f.push(v("fC"+c[1]),v("fC"+(c[1]+1)));
     }
-    run("saveRecord",[BOOT.me.id,{id:ui.edit==="new"?"":ui.edit,f}],l=>{recs=l;ui.edit=null;toast("保存しました。");window.scrollTo(0,0)},true);
+    if(draft.busy){toast("写真を送信中です。少し待ってから、もう一度「保存する」を押してください。");return}
+    const miss=draft.p.findIndex(x=>!x);
+    if(miss>=0){toast(GROUPS[miss<4?0:1][0]+"の写真（"+SHOTS[miss%4]+"）を選んでください。");$("fP"+miss).focus();return}
+    run("saveRecord",[BOOT.me.id,{id:ui.edit==="new"?"":ui.edit,f,p:draft.p}],l=>{recs=l;ui.edit=null;toast("保存しました。");window.scrollTo(0,0)},true);
   }
   else if(d.open){ui.aid=d.open;ui.tab="detail";render();window.scrollTo(0,0)}
   else if(d.prac){const r=mine[d.prac]||{};run("setPracticed",[BOOT.me.id,d.prac,!r.p],m=>{mine=m})}
