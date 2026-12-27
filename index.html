@@ -205,7 +205,7 @@ const MANUAL = [
   {k:"04",t:"ダウン・ハーフアップ", g:"巻きおろしとハーフアップを仕上げられる。", i:["全体のバランスと毛束の引き出し","後れ毛の出し方","ヘアアクセサリーのつけ方","キープ力を上げる仕上げ"], c:"正面・横・後ろのどこから見てもバランスがよい。"},
   {k:"05",t:"アップスタイル", g:"ピンで固定した崩れないアップを作れる。", i:["ゴムの結び方と土台作り","シニヨン・ギブソンタック","夜会巻き","アメピン・Uピンの留め方と隠し方"], c:"頭を振っても崩れず、ピンが見えていない。"},
   {k:"06",t:"和装・式典のヘア", g:"成人式・卒業式・結婚式参列のスタイルに対応できる。", i:["着物・振袖に合うシルエット","かんざし・髪飾りの位置","面を整えるスタイルの作り方","着付け・メイクとの時間配分"], c:"衣装に合ったスタイルを、決めた時間内に仕上げられる。"},
-  {k:"07",t:"モデル実践", g:"希望の聞き取りから仕上げまで一人で行える。", i:["写真からイメージを読み取り、できる形を提案","施術時間の管理","崩れたときの直し方を伝える","仕上がりの写真を残す"], c:"予約時間内に、希望の写真に近い仕上がりになっている。"}
+  {k:"07",t:"モデル実践", rec:"ヘアアレンジ", g:"希望の聞き取りから仕上げまで一人で行える。", i:["写真からイメージを読み取り、できる形を提案","施術時間の管理","崩れたときの直し方を伝える","仕上がりの写真を残す"], c:"予約時間内に、希望の写真に近い仕上がりになっている。"}
  ]},
  {id:"service", name:"接客", w:"習得完了", lead:"伸びる人とそうでない人のいちばんの差はカウンセリング。来店からお見送りまで、また来たいと思っていただく接客を身につけます。", steps:[
   {k:"01",t:"お出迎えとご案内", g:"第一印象で安心していただける。", i:["笑顔とあいさつ、お名前の確認","お荷物・上着のお預かり","席へのご案内とクロス・タオルのつけ方","お待たせするときのひと言"], c:"ロールプレイで、来店から着席までよどみなく案内できる。"},
@@ -235,7 +235,7 @@ let assistants=BOOT.assistants||[], all=(mode==="check"&&BOOT.progress)||{};
 let mine=mode==="me"?(BOOT.progress||{}):{};
 let ui={tab:mode==="check"?"list":"manual",cat:MANUAL[0].id,aid:null,edit:null};
 let recs=mode==="me"?(BOOT.records||[]):[], allRecs=(mode==="check"&&BOOT.records)||{};
-const MENUS=["カット（レディース）","カット（メンズ）","カラー","パーマ","ストレート","その他"];
+const MENUS=["カット（レディース）","カット（メンズ）","カラー","パーマ","ストレート","ヘアアレンジ","その他"];
 const NEED=[["カット（レディース）",40],["カット（メンズ）",40],["カラー",30],["パーマ",20],["ストレート",20]];
 const ITEMS=["カウンセリング","技術","接客","時間管理","仕上げ"];
 const RATES=[["◎","よくできた",20],["○","できた",10],["△","課題あり",0]];
@@ -365,7 +365,7 @@ function recHtml(r,role){
 }
 function formHtml(r){
   const f=r?r.f.slice():[today()];while(f.length<23)f.push("");
-  const ms=f[2]?f[2].split("、"):[];
+  const ms=f[2]?f[2].split("、"):(!r&&ui.preMenu?[ui.preMenu]:[]);
   return `<div class="form"><h3 style="margin:0">${r?"記録を編集する":"記録を追加する"}</h3>
    <div class="grid"><div><label for="fDate">日付</label><input type="date" id="fDate" ${lateOk()?"":`min="${dayBefore(LIMIT)}"`} max="${today()}" value="${esc(f[0])}"></div>
     <div><label for="fModel">モデル名</label><input type="text" id="fModel" maxlength="30" value="${esc(f[1])}"></div>
@@ -416,7 +416,7 @@ function stepsHtml(c,map,role){
   return '<ol class="steps">'+c.steps.map((s,n)=>{
     const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r,c.w||"練習済み");
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
-      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}${s.m&&list?`<p style="margin:0 0 12px"><button type="button" class="btn line small" data-cat="models">${role==="me"?"モデル施術の記録を書く":"モデル施術の記録を見る"}</button></p>`:""}
+      <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}${(s.m||s.rec)&&list?`<p class="state" style="margin:0 0 12px">${role==="me"?(s.m||[[s.rec,""]]).map(x=>`<button type="button" class="btn red small" data-newrec="${esc(x[0])}">${s.m&&s.m.length>1?esc(x[1])+"の記録を書く":"モデル施術の記録を書く"}</button>`).join("")+'<button type="button" class="btn line small" data-cat="models">これまでの記録を見る</button>':'<button type="button" class="btn line small" data-cat="models">モデル施術の記録を見る</button>'}</p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       <p class="crit"><b>合格の目安</b>${esc(s.c)}</p>
       ${st?`<div class="state">${st}</div>`:""}</div></li>`;
@@ -506,7 +506,8 @@ document.addEventListener("click",e=>{
   if(ui.edit&&(d.tab||d.cat)){toast("入力中の記録があります。「保存する」か「やめる」を押してから移動してください。");return}
   if(d.tab){ui.tab=d.tab;render();window.scrollTo(0,0)}
   else if(d.cat){ui.cat=d.cat;ui.edit=null;render()}
-  else if(b.id==="recNew"){newDraft(null);ui.edit="new";render()}
+  else if(b.id==="recNew"){newDraft(null);ui.preMenu=null;ui.edit="new";render()}
+  else if(d.newrec!==undefined){newDraft(null);ui.preMenu=d.newrec||null;ui.cat="models";ui.edit="new";render();window.scrollTo(0,0)}
   else if(b.id==="recCancel"){ui.edit=null;render()}
   else if(d.recedit){newDraft(recs.find(r=>r.id===d.recedit));ui.edit=d.recedit;render();window.scrollTo(0,0)}
   else if(d.late!==undefined){const aid=ui.aid;run("setLate",[BOOT.key,aid,d.late==="1"],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
