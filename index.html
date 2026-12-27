@@ -196,7 +196,7 @@ const MANUAL = [
   {k:"04",t:"ドライとアイロンワーク", g:"熱で形を固定し、自然なストレートを作れる。", i:["水分を残さないドライ","アイロンの温度設定とスライス幅","テンションとスルーの速度","根元の折れを防ぐ入れ方、毛先の丸み"], c:"根元折れ・アイロン跡がなく、ツヤが出ている。"},
   {k:"05",t:"2剤・仕上げ・アフター説明", g:"定着させ、持ちをよくする説明ができる。", i:["2剤塗布と放置時間","後処理とトリートメント","当日の過ごし方（結ぶ・濡らす）の説明","次回の時期の目安を伝える"], c:"お客様役が注意点を言い直せる。"},
   {k:"06",t:"髪質改善・酸性ストレート", g:"ダメージ毛やブリーチ毛にも対応できる。", i:["酸性ストレートが向いている髪","髪質改善トリートメントとの違いと提案の仕方","前髪・顔まわりだけの部分矯正","カラーと同時に行うときの順番"], c:"髪の状態に合うメニューを選び、理由を説明できる。"},
-  {k:"07",t:"モデル実践", m:[["ストレート","ストレート",20]], g:"診断から仕上げまで一人で行える。", i:["カウンセリングと毛髪診断","薬剤設計の決定","施術〜仕上げ","ホームケアの説明"], c:"決めた時間内に終わり、くせの戻りやダメージがない。"}
+  {k:"07",t:"モデル実践", m:[["ストレート","ストレート",20],["ダウンパーマ","ダウンパーマ",5]], g:"診断から仕上げまで一人で行える。", i:["カウンセリングと毛髪診断","薬剤設計の決定","施術〜仕上げ","ホームケアの説明"], c:"決めた時間内に終わり、くせの戻りやダメージがない。"}
  ]},
  {id:"arrange", name:"ヘアアレンジ", lead:"ベース作りからアップスタイル、和装や式典まで。ヘアセットの予約に対応できる力をつけます。", steps:[
   {k:"01",t:"道具とベース作り", g:"崩れないための土台を作れる。", i:["アイロン・ホットカーラー・ピンの種類と使い分け","スタイリング剤の選び方","ブロー・ベース巻き","逆毛の立て方"], c:"ベース巻きが均一で、根元が立ち上がっている。"},
@@ -235,8 +235,8 @@ let assistants=BOOT.assistants||[], all=(mode==="check"&&BOOT.progress)||{};
 let mine=mode==="me"?(BOOT.progress||{}):{};
 let ui={tab:mode==="check"?"list":"manual",cat:MANUAL[0].id,aid:null,edit:null};
 let recs=mode==="me"?(BOOT.records||[]):[], allRecs=(mode==="check"&&BOOT.records)||{};
-const MENUS=["カット（レディース）","カット（メンズ）","カラー","パーマ","ストレート","ヘアアレンジ","その他"];
-const NEED=[["カット（レディース）",40],["カット（メンズ）",40],["カラー",30],["パーマ",20],["ストレート",20]];
+const MENUS=["カット（レディース）","カット（メンズ）","カラー","パーマ","ストレート","ダウンパーマ","ヘアアレンジ","その他"];
+const NEED=[["カット（レディース）",40],["カット（メンズ）",40],["カラー",30],["パーマ",20],["ストレート",20],["ダウンパーマ",5]];
 const ITEMS=["カウンセリング","技術","接客","時間管理","仕上げ"];
 const RATES=[["◎","よくできた",20],["○","できた",10],["△","課題あり",0]];
 const PTS={};RATES.forEach(x=>{PTS[x[0]]=x[2]});
@@ -248,7 +248,9 @@ const HINTS=["悩みの本質は何だったか。「なぜ？」を重ねて聞
  "鏡で一緒に確認したか。お客様は家での再現方法を自分の言葉で言えたか。"];
 const CHEM=[["カラー",17,"例：根元 8NB：6A＝2：1、OX6% 1：1／毛先 10NB、OX3%","例：根元25分、毛先10分"],
  ["パーマ",19,"例：1剤 チオ系、2剤 ブロム。ロッド 20〜26mm、平巻き","例：1剤12分、2剤5分を2回"],
- ["ストレート",21,"例：根元 アルカリ、中間〜毛先 酸性。アイロン170℃","例：1剤15分、2剤7分"]];
+ ["ストレート",21,"例：根元 アルカリ、中間〜毛先 酸性。アイロン170℃","例：1剤15分、2剤7分",["ストレート","ダウンパーマ"],"ストレート・ダウンパーマ"]];
+function chemOn(c,menus){return (c[4]||[c[0]]).some(m=>menus.includes(m))}
+function chemName(c){return c[5]||c[0]}
 const PARTS=[["よかった点","具体的な場面や言葉で書く"],["課題と、その原因","何が起きたか。なぜそうなったか"],["次回やること","次に変える行動を1つ"]];
 function splitRef(t){
   const m=t.match(/^【よかった点】([\s\S]*?)\n【課題と、その原因】([\s\S]*?)\n【次回やること】([\s\S]*)$/);
@@ -355,7 +357,7 @@ function recHtml(r,role){
   const f=r.f, dur=durText(f[3],f[4]), cm=r.c||["","",""];
   return `<details class="rec" ${ui.openRec===r.id?"open":""}><summary><span class="d">${esc(f[0].replace(/-/g,"/"))}</span><strong>${esc(f[1])}</strong><span>${esc(f[2])}</span>
     <span class="d">${f[3]?"予約 "+esc(f[3]):""}${f[4]?"　会計 "+esc(f[4]):""}${dur?"（"+dur+"）":""}</span>${cm[0]?'<span class="badge g">コメントあり</span>':""}${f[5]!==""?`<b class="score">${esc(f[5])}点</b>`:""}</summary>
-    <div class="recbody">${(r.p||[]).some(x=>x)?`<div class="phs">${GROUPS.map(g=>`<div><b>${g[0]}</b><div class="shots">${SHOTS.map((s,j)=>`<figure><div class="ph" data-ph="${esc(r.id)}:${g[1]+j}">${(r.p||[])[g[1]+j]?"読み込み中…":"なし"}</div><figcaption>${s}</figcaption></figure>`).join("")}</div></div>`).join("")}</div>`:'<p class="by" style="margin:10px 0 0">写真はありません。</p>'}<dl>${CHEM.filter(c=>f[c[1]]||f[c[1]+1]).map(c=>`<dt>${c[0]}の薬剤</dt><dd>${esc(f[c[1]]||"")}${f[c[1]+1]?"\n放置時間："+esc(f[c[1]+1]):""}</dd>`).join("")}${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
+    <div class="recbody">${(r.p||[]).some(x=>x)?`<div class="phs">${GROUPS.map(g=>`<div><b>${g[0]}</b><div class="shots">${SHOTS.map((s,j)=>`<figure><div class="ph" data-ph="${esc(r.id)}:${g[1]+j}">${(r.p||[])[g[1]+j]?"読み込み中…":"なし"}</div><figcaption>${s}</figcaption></figure>`).join("")}</div></div>`).join("")}</div>`:'<p class="by" style="margin:10px 0 0">写真はありません。</p>'}<dl>${CHEM.filter(c=>f[c[1]]||f[c[1]+1]).map(c=>`<dt>${chemName(c)}の薬剤</dt><dd>${esc(f[c[1]]||"")}${f[c[1]+1]?"\n放置時間："+esc(f[c[1]+1]):""}</dd>`).join("")}${ITEMS.map((n,i)=>`<dt>${n}${f[6+i*2]?`<span class="badge">${esc(f[6+i*2])}</span>`:""}</dt><dd>${f[7+i*2]?esc(f[7+i*2]):"（記入なし）"}</dd>`).join("")}
     <dt>全体を通して</dt><dd>${f[16]?esc(f[16]):"（記入なし）"}</dd></dl>
     ${cm[0]&&role!=="check"?`<div class="cmt"><b>先輩・店長から</b><span class="by">${esc(cm[2])}${cm[1]?"　"+esc(cm[1]):""}</span><p>${esc(cm[0])}</p></div>`:""}
     ${role==="check"?`<div class="cmt"><label for="cm_${esc(r.id)}"><b>コメントを書く</b></label>${cm[0]?`<span class="by">${esc(cm[2])}${cm[1]?"　"+esc(cm[1]):""}</span>`:""}
@@ -374,7 +376,7 @@ function formHtml(r){
     <div><label for="fScoreOut">総合点数（自動計算）</label><output id="fScoreOut" class="scoreout">${ITEMS.reduce((t,x,i)=>t+(PTS[f[6+i*2]]||0),0)}点</output></div></div>
    <p class="hint" style="margin:0">総合点数は、下の5項目の合計です。◎は20点、○は10点、△は0点で、100点満点です。</p>
    <fieldset><legend>メニュー（複数選べます）</legend><div class="opts">${MENUS.map((m,i)=>`<label for="fMenu${i}"><input type="checkbox" id="fMenu${i}" name="fMenu" value="${m}" ${ms.includes(m)?"checked":""}>${m}</label>`).join("")}</div></fieldset>
-   ${CHEM.map(c=>`<fieldset class="chem" data-chem="${c[0]}" ${ms.includes(c[0])?"":"hidden"}><legend>${c[0]}の薬剤</legend>
+   ${CHEM.map(c=>`<fieldset class="chem" data-chem="${c[0]}" ${chemOn(c,ms)?"":"hidden"}><legend>${chemName(c)}の薬剤</legend>
      <label for="fC${c[1]}">レシピ</label><textarea id="fC${c[1]}" maxlength="500" placeholder="${c[2]}">${esc(f[c[1]])}</textarea>
      <label for="fC${c[1]+1}">放置時間</label><input type="text" id="fC${c[1]+1}" maxlength="100" placeholder="${c[3]}" value="${esc(f[c[1]+1])}"></fieldset>`).join("")}
    ${GROUPS.map(g=>`<fieldset><legend>${g[0]}の写真（4枚とも必須）</legend><div class="shots">${SHOTS.map((s,j)=>{const k=g[1]+j;return `<div class="shot"><label for="fP${k}">${s}</label><div class="shotbox" id="fPb${k}">${draft.p[k]?"登録済み":"まだ選んでいません"}</div><input type="file" id="fP${k}" accept="image/*" data-shot="${k}"></div>`}).join("")}</div></fieldset>`).join("")}
@@ -493,8 +495,8 @@ document.addEventListener("change",e=>{
   if(t.dataset&&t.dataset.shot!==undefined){if(t.files&&t.files[0])pickShot(+t.dataset.shot,t.files[0]);return}
   if(t.name&&/^fR\d$/.test(t.name)){const o=$("fScoreOut");if(o)o.textContent=scoreNow();return}
   if(t.name!=="fMenu")return;
-  const el=document.querySelector(`.chem[data-chem="${t.value}"]`);
-  if(el)el.hidden=!t.checked;
+  const on=Array.from(document.querySelectorAll('input[name="fMenu"]:checked')).map(x=>x.value);
+  CHEM.forEach(c=>{const el=document.querySelector(`.chem[data-chem="${c[0]}"]`);if(el)el.hidden=!chemOn(c,on)});
 });
 document.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classList.contains("rec")&&t.open)loadPhotos(t)},true);
 document.addEventListener("click",e=>{
@@ -545,9 +547,9 @@ document.addEventListener("click",e=>{
     if(!v("fAll")){toast("「全体を通して」を書いてください。");$("fAll").focus();return}
     f.push(v("fAll"));
     for(const c of CHEM){
-      if(!menus.includes(c[0])){f.push("","");continue}
-      if(!v("fC"+c[1])){toast(c[0]+"のレシピを書いてください。");$("fC"+c[1]).focus();return}
-      if(!v("fC"+(c[1]+1))){toast(c[0]+"の放置時間を書いてください。");$("fC"+(c[1]+1)).focus();return}
+      if(!chemOn(c,menus)){f.push("","");continue}
+      if(!v("fC"+c[1])){toast(chemName(c)+"のレシピを書いてください。");$("fC"+c[1]).focus();return}
+      if(!v("fC"+(c[1]+1))){toast(chemName(c)+"の放置時間を書いてください。");$("fC"+(c[1]+1)).focus();return}
       f.push(v("fC"+c[1]),v("fC"+(c[1]+1)));
     }
     if(draft.busy){toast("写真を送信中です。少し待ってから、もう一度「保存する」を押してください。");return}
