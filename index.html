@@ -173,7 +173,7 @@ const MANUAL = [
  ]},
  {id:"color", name:"カラー", lead:"薬剤の理解から塗布の正確さ、ブリーチやデザインカラーまで段階的に身につけます。", steps:[
   {k:"01",t:"薬剤知識と安全", w:"まとめ完了", g:"自分で調べてノートにまとめ、薬剤のしくみと安全な準備を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","レベルとトーン、アンダーカラーの考え方","アルカリカラー・酸性カラー・ブリーチの違い","オキシ濃度の使い分けと調合比率","パッチテスト、頭皮保護、肌についた薬剤の処理"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
-  {k:"02",t:"リタッチ塗布", g:"新生部だけを正確に、すばやく塗れる。", i:["4ブロッキングとスライス幅","ハケの角度と塗布量","既染部へのはみ出しを防ぐ","フェイスラインとえりあしの塗り方"], c:"10分以内に塗り終え、塗りもれ・はみ出しがなく、根元が均一に染まる。"},
+  {k:"02",t:"リタッチ塗布", n:3, g:"新生部だけを正確に、すばやく塗れる。", i:["4ブロッキングとスライス幅","ハケの角度と塗布量","既染部へのはみ出しを防ぐ","フェイスラインとえりあしの塗り方"], c:"ウィッグのリタッチを、チェック込み10分以内で3回中3回とも完了する。塗りもれ・はみ出しがなく、根元が均一に染まる。"},
   {k:"03",t:"フルカラー（ワンメイク）", g:"根元・中間・毛先を塗り分けて均一に仕上げる。", i:["塗布順と時間差のつけ方","根元の体温による発色差への対応","毛先のダメージに合わせた薬剤調整","乳化とシャンプー"], c:"全頭を15分以内に塗り終え、根元から毛先まで色ムラがない。"},
   {k:"04",t:"グレイカラー", g:"白髪をしっかり染めながら、希望の明るさに仕上げる。", i:["白髪率の見極め","ファッションカラーとのミックス比率","染まりにくい部位（顔まわり・分け目）の塗布量","放置時間とチェック"], c:"白髪の浮きがなく、明るさが希望どおり。"},
   {k:"05",t:"ブリーチ・ハイトーン", g:"ムラなく均一に抜き、ねらった色をのせられる。", i:["塗布順（中間→毛先→根元）と塗布量","既ブリーチ部とのつなぎ","ケアブリーチと頭皮・毛髪の状態確認","オンカラーの色選びと放置時間"], c:"抜けムラがなく、オンカラー後の色が均一。"},
@@ -413,10 +413,17 @@ function stateHtml(role,key,r,w){
   }
   return "";
 }
+function subState(role,key,r,s,map,w){
+  if(r.g)return stateHtml(role,key,r,w);
+  const on=Array.from({length:s.n},(x,j)=>!!((map||{})[key+"x"+(j+1)]||{}).p), cnt=on.filter(Boolean).length;
+  if(role==="me")return '<span class="by">達成した回を押します</span>'+on.map((v,j)=>`<button type="button" class="btn small ${v?"":"line"}" data-sub="${key}x${j+1}" data-main="${key}" data-n="${s.n}" aria-pressed="${v}">${j+1}回目${v?" 済":""}</button>`).join("")+(r.p?`<span class="badge">${w}</span><span class="badge w">合格待ち</span>`:`<span class="by">${cnt} / ${s.n} 回</span>`);
+  if(role==="check")return `<span class="badge ${cnt?"":"w"}">本人：${cnt} / ${s.n} 回${r.p?"（"+w+"）":""}</span><button type="button" class="btn red" data-pass="${key}">合格にする</button>`;
+  return "";
+}
 function stepsHtml(c,map,role){
   const list=recsNow();
   return '<ol class="steps">'+c.steps.map((s,n)=>{
-    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=stateHtml(role,key,r,s.w||c.w||"練習済み");
+    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=s.n?subState(role,key,r,s,map,s.w||c.w||"練習済み"):stateHtml(role,key,r,s.w||c.w||"練習済み");
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
       <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}${(s.m||s.rec)&&list?`<p class="state" style="margin:0 0 12px">${role==="me"?(s.m||[[s.rec,""]]).map(x=>`<button type="button" class="btn red small" data-newrec="${esc(x[0])}">${s.m&&s.m.length>1?esc(x[1])+"の記録を書く":"モデル施術の記録を書く"}</button>`).join("")+'<button type="button" class="btn line small" data-cat="models">これまでの記録を見る</button>':'<button type="button" class="btn line small" data-cat="models">モデル施術の記録を見る</button>'}</p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
@@ -558,6 +565,14 @@ document.addEventListener("click",e=>{
     run("saveRecord",[BOOT.me.id,{id:ui.edit==="new"?"":ui.edit,f,p:draft.p}],l=>{recs=l;ui.edit=null;toast("保存しました。");window.scrollTo(0,0)},true);
   }
   else if(d.open){ui.aid=d.open;ui.tab="detail";render();window.scrollTo(0,0)}
+  else if(d.sub){
+    const cur=!!(mine[d.sub]||{}).p, main=d.main, n=+d.n;
+    run("setPracticed",[BOOT.me.id,d.sub,!cur],m=>{
+      mine=m;
+      let done=true;for(let j=1;j<=n;j++)if(!(m[main+"x"+j]||{}).p)done=false;
+      if(done!==!!(m[main]||{}).p)run("setPracticed",[BOOT.me.id,main,done],m2=>{mine=m2;if(done)toast(n+"回そろいました。合格待ちになります。")});
+    });
+  }
   else if(d.prac){const r=mine[d.prac]||{};run("setPracticed",[BOOT.me.id,d.prac,!r.p],m=>{mine=m})}
   else if(d.pass){
     const aid=ui.aid, r=(all[aid]||{})[d.pass]||{};
