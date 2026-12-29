@@ -60,8 +60,8 @@ li.pass .num{background:var(--accent)}
 .card ul{margin:0 0 12px;padding-left:1.2em}
 .task{border:2px solid var(--ink);padding:12px 14px;margin:0 0 12px}
 .task b{display:inline-block;background:var(--ink);color:#fff;font-size:12px;padding:1px 10px;margin-right:10px;letter-spacing:.08em}
-.task ol{margin:8px 0 0;padding-left:1.5em}
-.task ol li{padding-left:2px}
+.task ol,.task ul{margin:8px 0 0;padding-left:1.5em}
+.task li{padding-left:2px}
 .crit{margin:0;padding:8px 12px;background:#f2f2f0;font-size:14px;border-left:3px solid var(--ink)}
 .crit b{margin-right:8px}
 .models{margin:0 0 12px;padding:8px 12px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
@@ -181,7 +181,7 @@ const MANUAL = [
   {k:"04",t:"グレイカラー", w:"まとめ完了", g:"自分で調べてノートにまとめ、白髪を染めるときの考え方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","白髪率の見極め方","ファッションカラーとのミックス比率","染まりにくい部位（顔まわり・分け目）と塗布量","放置時間とチェックの方法"], c:"4つすべてをノートにまとめ、先輩・店長のチェックを受けて、自分の言葉で説明できる。"},
   {k:"03",t:"フルカラー（ワンメイク）", g:"ゼロテクで、根元から毛先まで均一に仕上げる。", i:["ゼロテク（頭皮に薬剤をつけない塗り方）のハケの角度と塗布量","塗布順と時間差のつけ方","根元の体温による発色差への対応","毛先のダメージに合わせた薬剤調整","乳化とシャンプー"], c:"ウィッグで、ゼロテクの全頭塗布を15分以内に、2回連続して仕上げる。頭皮に薬剤がつかず、根元から毛先まで色ムラがない。"},
   {k:"05",t:"ブリーチ・ハイトーン", w:"作成完了", g:"ムラなく均一に抜き、ベースの明るさごとの色の出方を覚える。", i:["塗布順と塗布量","既ブリーチ部とのつなぎ","ケアブリーチと頭皮・毛髪の状態確認","オンカラーの色選びと放置時間"], x:{t:"色出しウィッグの作成",f:["ベース作り：半頭をブリーチ（18レベル）、半頭をライトナー（13CL）にする","染め出し：毛束をゴムで留め、店舗のカラー剤で染める","仕上げ：ブリーチ側とライトナー側の色の出方を覚える"]}, c:"色出しウィッグを完成させ、色の出方を覚えている。"},
-  {k:"06",t:"デザインカラー", g:"ホイルワークとぼかしの技術で、デザインを作れる。", i:["チップの特徴を調べる","ハイライト／ローライトの理論を調べる","エアタッチ","セクションカラー／根元ぼかし（オンブレ）"], c:"ハイライトを全頭25分以内に入れられる。ホイルの折り目がそろい、根元ににじみがない。"},
+  {k:"06",t:"デザインカラー", g:"ホイルワークとぼかしの技術で、デザインを作れる。", i:["チップの特徴を調べる","ハイライト／ローライトの理論を調べる","エアタッチ","セクションカラー／根元ぼかし（オンブレ）"], x:{l:"テスト",u:1,t:"ハイライト全頭（25分以内）",f:["全体：カバーリングあり（1cm以内）","ネープ／ヘムライン：5mmチップ、1cmごと","ミドル／サイド：3mmチップ、1cmごと","トップ／バング：2mmチップ、7mmごと"]}, c:"テストの条件どおりに、全頭を25分以内に入れられる。ホイルの折り目がそろい、根元ににじみがない。"},
   {k:"07",t:"モデル実践", m:[["カラー","カラー",30]], g:"カウンセリングから色の提案、仕上げまで一人で行える。", i:["履歴の聞き取りと毛髪診断","色の提案と次回以降のプラン説明","塗布〜流し〜仕上げ","色持ちのためのホームケア説明"], c:"決めた時間内に塗り終え、仕上がりが提案どおり。"}
  ]},
  {id:"perm", name:"パーマ", lead:"理論とワインディングの基本から、デザイン巻き、ホット系、メンズまで進めます。", steps:[
@@ -431,7 +431,7 @@ function stepsHtml(c,map,role){
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
       <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}${(s.m||s.rec)&&list?`<p class="state" style="margin:0 0 12px">${role==="me"?(s.m||[[s.rec,""]]).map(x=>`<button type="button" class="btn red small" data-newrec="${esc(x[0])}">${s.m&&s.m.length>1?esc(x[1])+"の記録を書く":"モデル施術の記録を書く"}</button>`).join("")+'<button type="button" class="btn line small" data-cat="models">これまでの記録を見る</button>':'<button type="button" class="btn line small" data-cat="models">モデル施術の記録を見る</button>'}</p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-      ${s.x?`<div class="task"><b>課題</b><strong>${esc(s.x.t)}</strong><ol>${s.x.f.map(y=>`<li>${esc(y)}</li>`).join("")}</ol></div>`:""}
+      ${s.x?`<div class="task"><b>${s.x.l||"課題"}</b><strong>${esc(s.x.t)}</strong><${s.x.u?"ul":"ol"}>${s.x.f.map(y=>`<li>${esc(y)}</li>`).join("")}</${s.x.u?"ul":"ol"}></div>`:""}
       <p class="crit"><b>合格の目安</b>${esc(s.c)}</p>
       ${st?`<div class="state">${st}</div>`:""}</div></li>`;
   }).join("")+"</ol>";
