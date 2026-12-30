@@ -118,6 +118,14 @@ td b{color:var(--accent)}
 .ph.big{position:fixed;inset:0;z-index:20;aspect-ratio:auto;background:rgba(0,0,0,.88)}
 .ph.big img{width:auto;height:auto;max-width:96vw;max-height:96vh;object-fit:contain;cursor:zoom-out}
 @media (max-width:760px){.form .shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notes{margin:12px 0 0;padding:10px 12px;border:1px dashed #9a9a9a}
+.notes .shots{margin:8px 0}
+.notes figure{margin:0}
+.notes figcaption{font-size:12px;color:var(--muted);text-align:center}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.vh:focus-visible+span,label.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+label.btn{display:inline-block;cursor:pointer}
+.lnk{background:none;border:0;padding:0;text-decoration:underline;font-size:12px;color:var(--muted)}
 .cmt{margin-top:14px;padding:10px 12px;background:var(--accent-soft);border-left:3px solid var(--accent)}
 .cmt p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmt .by{margin-left:10px}
@@ -176,24 +184,24 @@ const MANUAL = [
   {k:"08",t:"モデル実践", m:[["カット（レディース）","レディース",40],["カット（メンズ）","メンズ",40]], g:"カウンセリングから仕上げまでを一人で、営業と同じ流れで行える。", i:["希望の聞き取りとスタイル提案","ベースカット〜ドライ〜仕上げカット","ホームケアとスタイリングの説明","先輩からのフィードバックを記録する"], c:"決めた時間内に仕上がり、モデルが再現方法を理解している。"}
  ]},
  {id:"color", name:"カラー", lead:"薬剤の理解から塗布の正確さ、ブリーチやデザインカラーまで段階的に身につけます。", steps:[
-  {k:"01",t:"薬剤知識と安全", w:"まとめ完了", g:"自分で調べてノートにまとめ、薬剤のしくみと安全な準備を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","レベルとトーン、アンダーカラーの考え方","アルカリカラー・酸性カラー・ブリーチの違い","オキシ濃度の使い分けと調合比率","パッチテスト、頭皮保護、肌についた薬剤の処理"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
+  {k:"01",t:"薬剤知識と安全", note:1, w:"まとめ完了", g:"自分で調べてノートにまとめ、薬剤のしくみと安全な準備を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","レベルとトーン、アンダーカラーの考え方","アルカリカラー・酸性カラー・ブリーチの違い","オキシ濃度の使い分けと調合比率","パッチテスト、頭皮保護、肌についた薬剤の処理"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
   {k:"02",t:"リタッチ塗布", g:"新生部だけを正確に、すばやく塗れる。", i:["4ブロッキングとスライス幅","ハケの角度と塗布量","既染部へのはみ出しを防ぐ","フェイスラインとえりあしの塗り方"], c:"ウィッグのリタッチを、チェック込み10分以内で2回連続して完了する。塗りもれ・はみ出しがなく、根元が均一に染まる。"},
-  {k:"04",t:"グレイカラー", w:"まとめ完了", g:"自分で調べてノートにまとめ、白髪を染めるときの考え方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","白髪率の見極め方","ファッションカラーとのミックス比率","染まりにくい部位（顔まわり・分け目）と塗布量","放置時間とチェックの方法"], c:"4つすべてをノートにまとめ、先輩・店長のチェックを受けて、自分の言葉で説明できる。"},
+  {k:"04",t:"グレイカラー", note:1, w:"まとめ完了", g:"自分で調べてノートにまとめ、白髪を染めるときの考え方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","白髪率の見極め方","ファッションカラーとのミックス比率","染まりにくい部位（顔まわり・分け目）と塗布量","放置時間とチェックの方法"], c:"4つすべてをノートにまとめ、先輩・店長のチェックを受けて、自分の言葉で説明できる。"},
   {k:"03",t:"フルカラー（ワンメイク）", g:"ゼロテクで、根元から毛先まで均一に仕上げる。", i:["ゼロテク（頭皮に薬剤をつけない塗り方）のハケの角度と塗布量","塗布順と時間差のつけ方","根元の体温による発色差への対応","毛先のダメージに合わせた薬剤調整","乳化とシャンプー"], c:"ウィッグで、ゼロテクの全頭塗布を15分以内に、2回連続して仕上げる。頭皮に薬剤がつかず、根元から毛先まで色ムラがない。"},
   {k:"05",t:"ブリーチ・ハイトーン", w:"作成完了", g:"ムラなく均一に抜き、ベースの明るさごとの色の出方を覚える。", i:["塗布順と塗布量","既ブリーチ部とのつなぎ","ケアブリーチと頭皮・毛髪の状態確認","オンカラーの色選びと放置時間"], x:{t:"色出しウィッグの作成",f:["ベース作り：半頭をブリーチ（18レベル）、半頭をライトナー（13CL）にする","染め出し：毛束をゴムで留め、店舗のカラー剤で染める","仕上げ：ブリーチ側とライトナー側の色の出方を覚える"]}, c:"色出しウィッグを完成させ、色の出方を覚えている。"},
   {k:"06",t:"デザインカラー", g:"ホイルワークとぼかしの技術で、デザインを作れる。", i:["チップの特徴を調べる","ハイライト／ローライトの理論を調べる","エアタッチ","セクションカラー／根元ぼかし（オンブレ）"], x:{l:"テスト",u:1,t:"ハイライト全頭（25分以内）",f:["全体：カバーリングあり（1cm以内）","ネープ／ヘムライン：5mmチップ、1cmごと","ミドル／サイド：3mmチップ、1cmごと","トップ／バング：2mmチップ、7mmごと"]}, c:"テストの条件どおりに、全頭を25分以内に入れられる。ホイルの折り目がそろい、根元ににじみがない。"},
   {k:"07",t:"モデル実践", m:[["カラー","カラー",30]], g:"カウンセリングから色の提案、仕上げまで一人で行える。", i:["履歴の聞き取りと毛髪診断","色の提案と次回以降のプラン説明","塗布〜流し〜仕上げ","色持ちのためのホームケア説明"], c:"決めた時間内に塗り終え、仕上がりが提案どおり。"}
  ]},
  {id:"perm", name:"パーマ", lead:"理論とワインディングの基本から、デザイン巻き、コールド、ホット系まで進めます。", steps:[
-  {k:"01",t:"パーマ理論と毛髪診断", w:"まとめ完了", g:"自分で調べてノートにまとめ、かかるしくみと薬剤の選び方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","1剤（還元）と2剤（酸化）の役割","薬剤の種類と強さの違い","太さ・硬さ・ダメージ・履歴の見方","前処理・中間処理・後処理の目的"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
+  {k:"01",t:"パーマ理論と毛髪診断", note:1, w:"まとめ完了", g:"自分で調べてノートにまとめ、かかるしくみと薬剤の選び方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","1剤（還元）と2剤（酸化）の役割","薬剤の種類と強さの違い","太さ・硬さ・ダメージ・履歴の見方","前処理・中間処理・後処理の目的"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
   {k:"02",t:"ワインディングの基本", g:"均一なテンションできれいに巻ける。", i:["ブロッキングとスライス幅","ペーパーの使い方と毛先の収め方","ステム（引き出し角度）とロッドの収まり","オールパーパスで全頭を巻く"], x:{t:"スタイルのコピー（ショート）",f:["コピーするショートのスタイルを自分で決める","そのスタイルのデザインを読み取る","ウィッグに落とし込む"]}, c:"自分で決めたショートのスタイルのデザインをコピーして、ウィッグに落とし込めている。"},
-  {k:"03",t:"デザイン巻き", g:"仕上がりのイメージからロッド配置を組み立てられる。", i:["平巻き・スパイラル・毛先巻きの使い分け","ロッド径とカールの大きさの関係","フォワードとリバースの配置","ピンパーマ"], x:{t:"巻きの種類のまとめ＋スタイルのコピー（ミディアム〜ロング）",f:["巻きの種類をノートにまとめる","コピーするミディアム〜ロングのスタイルを自分で決める","そのスタイルのデザインを読み取る","ウィッグに落とし込む"]}, c:"巻きの種類をノートにまとめている。自分で決めたミディアム〜ロングのスタイルのデザインをコピーして、ウィッグに落とし込めている。"},
+  {k:"03",t:"デザイン巻き", note:1, g:"仕上がりのイメージからロッド配置を組み立てられる。", i:["平巻き・スパイラル・毛先巻きの使い分け","ロッド径とカールの大きさの関係","フォワードとリバースの配置","ピンパーマ"], x:{t:"巻きの種類のまとめ＋スタイルのコピー（ミディアム〜ロング）",f:["巻きの種類をノートにまとめる","コピーするミディアム〜ロングのスタイルを自分で決める","そのスタイルのデザインを読み取る","ウィッグに落とし込む"]}, c:"巻きの種類をノートにまとめている。自分で決めたミディアム〜ロングのスタイルのデザインをコピーして、ウィッグに落とし込めている。"},
   {k:"04",t:"コールドパーマの施術", w:"完了", g:"薬剤塗布から仕上げまでを通して行える。", i:["1剤塗布と放置時間の管理","テストカールの見方","中間水洗と2剤塗布","ロッドアウト後のスタイリング説明"], x:{t:"モデル施術（1人）",u:1,f:["モデル1人にコールドパーマを施術する"]}, c:"モデル1人への施術を終えている。根元から毛先まで均一なリッジが出ている。"},
-  {k:"05",t:"デジタルパーマ・ホット系", w:"完了", g:"熱を使うパーマを理解し、安全に施術できる。", i:["次の4つを自分で調べ、ノートにまとめる","コールドとの違いと向いている髪質","軟化の見極め","ロッドの温度と加温時間","やけど防止と頭皮の保護"], x:{t:"ノートのまとめ＋モデル施術（1人）",f:["4つをノートにまとめ、先輩・店長のチェックを受ける","モデル1人にホットパーマを施術する"]}, c:"ノートのチェックを受け、モデル1人への施術を終えている。乾かしたときにねらったカールが再現できる。"},
+  {k:"05",t:"デジタルパーマ・ホット系", note:1, w:"完了", g:"熱を使うパーマを理解し、安全に施術できる。", i:["次の4つを自分で調べ、ノートにまとめる","コールドとの違いと向いている髪質","軟化の見極め","ロッドの温度と加温時間","やけど防止と頭皮の保護"], x:{t:"ノートのまとめ＋モデル施術（1人）",f:["4つをノートにまとめ、先輩・店長のチェックを受ける","モデル1人にホットパーマを施術する"]}, c:"ノートのチェックを受け、モデル1人への施術を終えている。乾かしたときにねらったカールが再現できる。"},
   {k:"07",t:"モデル実践", m:[["パーマ","パーマ",20]], g:"カウンセリングから仕上げ、家での乾かし方の説明まで行える。", i:["希望とライフスタイルの聞き取り","薬剤・ロッド設計の決定","施術〜仕上げ","乾かし方とスタイリングのレクチャー"], c:"モデルが自分で再現できる。"}
  ]},
  {id:"straight", name:"ストレート", lead:"毛髪診断と薬剤選定、アイロンワークを正確に行い、ダメージを抑えた仕上がりを目指します。", steps:[
-  {k:"01",t:"理論と毛髪診断", w:"まとめ完了", g:"自分で調べてノートにまとめ、くせの種類とダメージの見極め方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","縮毛矯正のしくみ（還元・熱・酸化）","波状毛・捻転毛・連珠毛の違い","履歴（ブリーチ・カラー・前回の矯正）の確認","施術できない髪の判断"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
+  {k:"01",t:"理論と毛髪診断", note:1, w:"まとめ完了", g:"自分で調べてノートにまとめ、くせの種類とダメージの見極め方を理解する。", i:["次の4つを自分で調べ、ノートにまとめる","縮毛矯正のしくみ（還元・熱・酸化）","波状毛・捻転毛・連珠毛の違い","履歴（ブリーチ・カラー・前回の矯正）の確認","施術できない髪の判断"], c:"4つすべてをノートにまとめ、先輩・店長に見せて、自分の言葉で説明できる。"},
   {k:"02",t:"薬剤選定と塗布", g:"部位ごとに薬剤を塗り分けられる。", i:["アルカリ・酸性の使い分け","根元を頭皮から少し空けて塗る","新生部と既矯正部の塗り分け","毛先の保護"], c:"薬剤が頭皮についておらず、塗布量が均一。"},
   {k:"03",t:"軟化チェックと流し", g:"適切なタイミングで流せる。", i:["軟化チェックの方法","部位による進み方の差","流し残しのないシャンプー","中間処理"], c:"過軟化・軟化不足がなく、先輩の判断と一致する。"},
   {k:"04",t:"ドライとアイロンワーク", g:"熱で形を固定し、自然なストレートを作れる。", i:["水分を残さないドライ","アイロンの温度設定とスライス幅","テンションとスルーの速度","根元の折れを防ぐ入れ方、毛先の丸み"], c:"根元折れ・アイロン跡がなく、ツヤが出ている。"},
@@ -272,18 +280,46 @@ const LIMIT=2;
 const SHOTS=["前","右","左","後"], GROUPS=[["ビフォー",0],["アフター",4]];
 let draft={p:Array(8).fill(""),busy:0};
 const photoCache={};
+let myNotes=(mode==="me"&&BOOT.notes)||{}, allNotes=(mode==="check"&&BOOT.notes)||{};
+function notesNow(key){return mode==="me"?(myNotes[key]||[]):(mode==="check"&&ui.tab==="detail"&&ui.aid?((allNotes[ui.aid]||{})[key]||[]):[])}
+function notesHtml(role,key,r){
+  const list=notesNow(key), can=role==="me"&&!r.g;
+  return `<div class="notes"><b>ノートの画像</b>${list.length?`<div class="shots">${list.map(n=>`<figure><div class="ph" data-note="${key}:${esc(n.id)}">読み込み中…</div><figcaption>${esc(n.at)}${can?` <button type="button" class="lnk" data-notedel="${key}:${esc(n.id)}">削除</button>`:""}</figcaption></figure>`).join("")}</div>`:`<p class="by" style="margin:4px 0 8px">${role==="me"?"まだ提出していません。ノートを撮影して、画像を追加してください。":"まだ提出されていません。"}</p>`}
+    ${can&&list.length<10?`<label class="btn line small" for="nf_${key}">画像を追加する</label><input type="file" class="vh" id="nf_${key}" accept="image/*" data-notefile="${key}"><span class="by" id="ns_${key}" role="status"></span>`:""}</div>`;
+}
+async function pickNote(key,file){
+  const st=$("ns_"+key);
+  if(st)st.textContent="　送信中…";
+  try{
+    const url=await shrink(file,1600,0.8);
+    myNotes=await api({fn:"addNote",aid:BOOT.me.id,step:key,data:url.slice(url.indexOf(",")+1)});
+    render();toast("ノートの画像を提出しました。");
+  }catch(err){
+    const s2=$("ns_"+key);if(s2)s2.textContent="　送れませんでした。もう一度選んでください。";
+  }
+}
+async function loadNote(el){
+  if(el.dataset.done)return;
+  el.dataset.done="1";
+  const i=el.dataset.note.indexOf(":"), key=el.dataset.note.slice(0,i), id=el.dataset.note.slice(i+1), aid=mode==="me"?BOOT.me.id:ui.aid;
+  try{
+    if(!photoCache[id])photoCache[id]="data:image/jpeg;base64,"+await api({fn:"getNote",aid,step:key,id});
+    const im=document.createElement("img");im.src=photoCache[id];im.alt="ノートの画像";
+    el.textContent="";el.append(im);
+  }catch(err){el.textContent="読み込めませんでした";delete el.dataset.done}
+}
 function lateOk(){return mode==="me"&&!!BOOT.me.late&&BOOT.me.late>=today()}
 function limitNow(){return lateOk()?3650:LIMIT}
 function mdText(d){return d.slice(5).replace("-","/")}
 function newDraft(r){const p=(r&&r.p?r.p:[]).slice(0,8);while(p.length<8)p.push("");draft={p,busy:0}}
-function shrink(file){
+function shrink(file,max,q){
   return new Promise((res,rej)=>{
     const img=new Image(), u=URL.createObjectURL(file);
     img.onload=()=>{
-      const s=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement("canvas");
+      const s=Math.min(1,(max||1280)/Math.max(img.width,img.height)), c=document.createElement("canvas");
       c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
       c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",0.75));
+      URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q||0.75));
     };
     img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("image"))};
     img.src=u;
@@ -328,7 +364,7 @@ function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 let checker="";try{checker=localStorage.getItem("sohaku-checker")||""}catch(e){}
 let toastT;
 function toast(t){const el=$("toast");el.textContent=t;el.className="show";clearTimeout(toastT);toastT=setTimeout(()=>{el.className=""},4500)}
-const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],setComment:["key","aid","id","text","by"],setLate:["key","aid","on"],deleteRecord:["aid","id"]};
+const ARG={setPracticed:["aid","step","on"],setPassed:["key","aid","step","on","by"],addAssistant:["key","name","shop"],removeAssistant:["key","aid"],refresh:["key"],saveRecord:["aid","rec"],setComment:["key","aid","id","text","by"],setLate:["key","aid","on"],removeNote:["aid","step","id"],deleteRecord:["aid","id"]};
 function run(fn,args,ok,keep){
   document.body.classList.add("busy");
   const q={fn};ARG[fn].forEach((n,i)=>{q[n]=args[i]});
@@ -426,12 +462,13 @@ function subState(role,key,r,s,map,w){
 function stepsHtml(c,map,role){
   const list=recsNow();
   return '<ol class="steps">'+c.steps.map((s,n)=>{
-    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, st=s.n?subState(role,key,r,s,map,s.w||c.w||"練習済み"):stateHtml(role,key,r,s.w||c.w||"練習済み");
+    const key=c.id+"-"+s.k, r=(map&&map[key])||{}, needNote=s.note&&role==="me"&&!r.p&&!r.g&&!notesNow(key).length, st=needNote?'<span class="by">ノートの画像を提出すると、完了にできます。</span>':s.n?subState(role,key,r,s,map,s.w||c.w||"練習済み"):stateHtml(role,key,r,s.w||c.w||"練習済み");
     return `<li class="${r.g?"pass":""}"><div class="num">STEP<b>${n+1}</b></div><div class="card">
       <h3>${esc(s.t)}</h3><p class="goal">${esc(s.g)}</p>${s.m?`<p class="models"><b>必要なモデル数</b>${s.m.map(x=>`<span>${esc(x[1])} <strong>${list?countMenu(list,x[0])+" / ":""}${x[2]}</strong>人</span>`).join("")}</p>`:""}${(s.m||s.rec)&&list?`<p class="state" style="margin:0 0 12px">${role==="me"?(s.m||[[s.rec,""]]).map(x=>`<button type="button" class="btn red small" data-newrec="${esc(x[0])}">${s.m&&s.m.length>1?esc(x[1])+"の記録を書く":"モデル施術の記録を書く"}</button>`).join("")+'<button type="button" class="btn line small" data-cat="models">これまでの記録を見る</button>':'<button type="button" class="btn line small" data-cat="models">モデル施術の記録を見る</button>'}</p>`:""}
       <ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       ${s.x?`<div class="task"><b>${s.x.l||"課題"}</b><strong>${esc(s.x.t)}</strong><${s.x.u?"ul":"ol"}>${s.x.f.map(y=>`<li>${esc(y)}</li>`).join("")}</${s.x.u?"ul":"ol"}></div>`:""}
       <p class="crit"><b>合格の目安</b>${esc(s.c)}</p>
+      ${s.note&&role!=="view"?notesHtml(role,key,r):""}
       ${st?`<div class="state">${st}</div>`:""}</div></li>`;
   }).join("")+"</ol>";
 }
@@ -487,6 +524,7 @@ function renderMembers(){
 function render(){
   render0();
   document.querySelectorAll("details.rec[open]").forEach(loadPhotos);
+  document.querySelectorAll(".ph[data-note]").forEach(loadNote);
 }
 function render0(){
   $("who").textContent=mode==="me"?BOOT.me.name+" さん":mode==="check"?"先輩・店長用":"閲覧のみ";
@@ -503,6 +541,7 @@ function render0(){
 document.addEventListener("input",e=>{if(e.target.id==="checker")checker=e.target.value});
 document.addEventListener("change",e=>{
   const t=e.target;
+  if(t.dataset&&t.dataset.notefile){if(t.files&&t.files[0])pickNote(t.dataset.notefile,t.files[0]);return}
   if(t.dataset&&t.dataset.shot!==undefined){if(t.files&&t.files[0])pickShot(+t.dataset.shot,t.files[0]);return}
   if(t.name&&/^fR\d$/.test(t.name)){const o=$("fScoreOut");if(o)o.textContent=scoreNow();return}
   if(t.name!=="fMenu")return;
@@ -523,7 +562,7 @@ document.addEventListener("click",e=>{
   else if(d.newrec!==undefined){newDraft(null);ui.preMenu=d.newrec||null;ui.cat="models";ui.edit="new";render();window.scrollTo(0,0)}
   else if(b.id==="recCancel"){ui.edit=null;render()}
   else if(d.recedit){newDraft(recs.find(r=>r.id===d.recedit));ui.edit=d.recedit;render();window.scrollTo(0,0)}
-  else if(d.late!==undefined){const aid=ui.aid;run("setLate",[BOOT.key,aid,d.late==="1"],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
+  else if(d.late!==undefined){const aid=ui.aid;run("setLate",[BOOT.key,aid,d.late==="1"],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{};allNotes=s.notes||{}})}
   else if(d.recdel){
     if(d.armed){run("deleteRecord",[BOOT.me.id,d.recdel],l=>{recs=l;toast("削除しました。")})}
     else{d.armed="1";b.textContent="もう一度押すと削除します";b.classList.add("red");b.classList.remove("line")}
@@ -569,6 +608,10 @@ document.addEventListener("click",e=>{
     run("saveRecord",[BOOT.me.id,{id:ui.edit==="new"?"":ui.edit,f,p:draft.p}],l=>{recs=l;ui.edit=null;toast("保存しました。");window.scrollTo(0,0)},true);
   }
   else if(d.open){ui.aid=d.open;ui.tab="detail";render();window.scrollTo(0,0)}
+  else if(d.notedel){
+    if(d.armed){const i=d.notedel.indexOf(":");run("removeNote",[BOOT.me.id,d.notedel.slice(0,i),d.notedel.slice(i+1)],m=>{myNotes=m})}
+    else{d.armed="1";b.textContent="もう一度押すと削除"}
+  }
   else if(d.sub){
     const cur=!!(mine[d.sub]||{}).p, main=d.main, n=+d.n;
     run("setPracticed",[BOOT.me.id,d.sub,!cur],m=>{
@@ -590,10 +633,10 @@ document.addEventListener("click",e=>{
   else if(b.id==="addBtn"){
     const n=$("newName").value.trim();
     if(!n){toast("名前を入力してください。");$("newName").focus();return}
-    run("addAssistant",[BOOT.key,n,$("newShop").value],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{};toast(n+" さんを追加しました。")});
+    run("addAssistant",[BOOT.key,n,$("newShop").value],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{};allNotes=s.notes||{};toast(n+" さんを追加しました。")});
   }
   else if(d.remove){
-    if(d.armed){run("removeAssistant",[BOOT.key,d.remove],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
+    if(d.armed){run("removeAssistant",[BOOT.key,d.remove],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{};allNotes=s.notes||{}})}
     else{d.armed="1";b.textContent="もう一度押すと外します";b.classList.add("red");b.classList.remove("line")}
   }
   else if(d.copy){
@@ -602,7 +645,7 @@ document.addEventListener("click",e=>{
     const manual=()=>{let ok=false;try{ok=document.execCommand("copy")}catch(err){}toast(ok?"コピーしました。":"リンクを選択しました。そのままコピーしてください。")};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inp.value).then(done,manual);else manual();
   }
-  else if(b.id==="reload"){run("refresh",[BOOT.key],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{}})}
+  else if(b.id==="reload"){run("refresh",[BOOT.key],s=>{assistants=s.assistants;all=s.progress;allRecs=s.records||{};allNotes=s.notes||{}})}
 });
 render();
 }
